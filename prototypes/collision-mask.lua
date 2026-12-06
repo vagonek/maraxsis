@@ -30,11 +30,9 @@ local cant_be_placed_in_a_dome = {water = true, dome = false, coral = true, tren
 local cant_be_placed_anywhere = {water = false, dome = false, coral = false, trench = false, trench_entrance = false, trench_lava = false}
 
 local default_maraxsis_buildability_rules = {
-    ["accumulator"] = cant_be_placed_on_water,
     ["lab"] = cant_be_placed_on_water,
     ["assembling-machine"] = cant_be_placed_on_water,
     ["boiler"] = cant_be_placed_on_water,
-    ["burner-generator"] = cant_be_placed_on_water,
     ["fire"] = cant_be_placed_on_water,
     ["furnace"] = cant_be_placed_on_water,
     ["beacon"] = cant_be_placed_on_water,
@@ -43,7 +41,6 @@ local default_maraxsis_buildability_rules = {
     ["reactor"] = cant_be_placed_on_water,
     ["simple-entity-with-force"] = cant_be_placed_on_water,
     ["simple-entity-with-owner"] = cant_be_placed_on_water,
-    ["heat-pipe"] = cant_be_placed_on_water,
     ["fusion-reactor"] = cant_be_placed_on_water,
     ["fusion-generator"] = cant_be_placed_on_water,
 
@@ -55,8 +52,8 @@ local default_maraxsis_buildability_rules = {
     ["mining-drill"] = cant_be_placed_in_a_dome,
 
     ["rocket-silo"] = {water = true, dome = false, coral = true, trench = false, trench_entrance = false, trench_lava = false},
-    ["cargo-landing-pad"] = {water = true, dome = false, coral = true, trench = false, trench_entrance = false, trench_lava = false},
-    ["cargo-bay"] = {water = true, dome = false, coral = true, trench = false, trench_entrance = false, trench_lava = false},
+    ["cargo-landing-pad"] = {water = true, dome = true, coral = true, trench = false, trench_entrance = false, trench_lava = false},
+    ["cargo-bay"] = {water = true, dome = true, coral = true, trench = false, trench_entrance = false, trench_lava = false},
     ["electric-energy-interface"] = {water = true, dome = false, coral = true, trench = false, trench_entrance = false, trench_lava = false}, -- chances are this is a wind turbine
 
     ["artillery-turret"] = cant_be_placed_anywhere,
@@ -86,21 +83,7 @@ local default_maraxsis_buildability_rules = {
 
 local function blacklist_via_surface_condition(entity, max_pressure)
     if entity.hidden then return end
-
-    entity.surface_conditions = table.deepcopy(entity.surface_conditions or {})
-
-    for _, surface_condition in pairs(entity.surface_conditions) do
-        if surface_condition.property == "pressure" then
-            if (surface_condition.min or 0) > max_pressure then return end -- this entity already has the property we are adding, skip
-            surface_condition.max = math.min(max_pressure, surface_condition.max or max_pressure)
-            return
-        end
-    end
-
-    table.insert(entity.surface_conditions, {
-        property = "pressure",
-        max = max_pressure
-    })
+    PlanetsLib.restrict_surface_conditions(entity, {property = "pressure", max = max_pressure})
 end
 
 local function slightly_shrink_collision_box(collision_box)
@@ -109,10 +92,15 @@ local function slightly_shrink_collision_box(collision_box)
     local right_bottom = collision_box.right_bottom or collision_box[2]
     local x2, y2 = right_bottom.x or right_bottom[1], right_bottom.y or right_bottom[2]
 
+    -- Pull the edge in by 0.1 tiles, towards the entity's center. Handles negative
+    -- coordinates too, otherwise the rule area would only cover one quadrant of
+    -- the entity (the collision box is centered on the origin).
     local function slightly_shrink(val)
-        local nearest_half_tile = math.ceil(val * 2) / 2
-        val = math.min(val, nearest_half_tile - 0.1)
-        return math.max(0, val)
+        local magnitude = math.abs(val)
+        local nearest_half_tile = math.ceil(magnitude * 2) / 2
+        magnitude = math.max(0, math.min(magnitude, nearest_half_tile - 0.1))
+        if val < 0 then return -magnitude end
+        return magnitude
     end
 
     return {
@@ -165,15 +153,21 @@ for prototype in pairs(defines.prototypes.entity) do
 
         assert(table_size(rules) == 6, "ERROR: Entity " .. entity.name .. " has incorrect definitions for maraxsis_buildability_rules. Requires 6 rule entries, instead had " .. serpent.line(rules))
 
-        if rules.water == false and rules.dome == false and rules.coral == false and rules.trench_entrance == false then
+        if rules.water == false and rules.dome == false and rules.coral == false and rules.trench_entrance == false and rules.trench == false and rules.trench_lava == false then
             blacklist_via_surface_condition(entity, 50000)
             goto continue
-        elseif rules.trench == false then
+        elseif rules.trench == false and rules.trench_lava == false then
             blacklist_via_surface_condition(entity, 300000)
         end
 
         if rules.water == false then
-            blacklist_via_tile_buildability_rule(entity, maraxsis_underwater_collision_mask)
+            local needs_dome = rules.dome and maraxsis_constants.DOME_DISABLEABLE_TYPES[entity.type]
+            if needs_dome then
+                -- only set this when `true` so the table is as small as it can be
+                maraxsis_constants.NEEDS_DOME[entity.name] = true
+            else
+                blacklist_via_tile_buildability_rule(entity, maraxsis_underwater_collision_mask)
+            end
         end
 
         if rules.dome == false then
@@ -196,21 +190,17 @@ for prototype in pairs(defines.prototypes.entity) do
     end
 end
 
-data:extend {{
-    type = "collision-layer",
-    name = "decal",
-}}
-
--- add decal layer to decals
+-- add doodad layer to decals
 for _, decorative in pairs {
     "crater-large",
     "light-mud-decal",
     "vulcanus-dune-decal",
     "pink-lichen-decal",
+    "nuclear-ground-patch", -- the dust nukes scatter, which would otherwise float over the trench entrance
 } do
     decorative = data.raw["optimized-decorative"][decorative]
     if not decorative then error("decorative not found " .. decorative) end
-    decorative.collision_mask.layers["decal"] = true
+    decorative.collision_mask.layers["doodad"] = true
 end
 
 -- add doodad layer to doodads
@@ -220,5 +210,5 @@ for _, decorative in pairs {
 } do
     decorative = data.raw["optimized-decorative"][decorative]
     if not decorative then error("decorative not found " .. decorative) end
-    decorative.collision_mask.layers["decal"] = true
+    decorative.collision_mask.layers["doodad"] = true
 end

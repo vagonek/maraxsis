@@ -15,13 +15,14 @@ data:extend {{
 data:extend {{
     type = "recipe",
     name = "maraxsis-atmosphere",
-    category = "chemistry",
+    categories = {"chemistry"},
     energy_required = 10,
     ingredients = {},
     results = {
         {type = "fluid", name = "maraxsis-atmosphere", amount = 100, temperature = 25}
     },
     enabled = false,
+    auto_recycle = false,
     main_product = "maraxsis-atmosphere",
     surface_conditions = {{
         property = "pressure",
@@ -83,7 +84,7 @@ data:extend {{
 data:extend {{
     type = "recipe",
     name = "maraxsis-liquid-atmosphere",
-    category = "cryogenics",
+    categories = {"cryogenics"},
     energy_required = 10,
     ingredients = {
         {type = "fluid", name = "maraxsis-atmosphere", amount = 100},
@@ -96,6 +97,7 @@ data:extend {{
     enabled = false,
     main_product = "maraxsis-liquid-atmosphere",
     show_amount_in_title = true,
+    auto_recycle = false,
     allow_decomposition = false,
     allow_productivity = true,
     surface_conditions = {{
@@ -108,17 +110,18 @@ data:extend {{
 data:extend {{
     type = "recipe",
     name = "maraxsis-liquid-atmosphere-decompression",
-    category = "maraxsis-hydro-plant",
+    categories = {"chemistry"},
     energy_required = 9,
     ingredients = {
         {type = "fluid", name = "maraxsis-liquid-atmosphere", amount = 1}
     },
     results = {
-        {type = "fluid", name = "maraxsis-atmosphere", amount = 90, temperature = 25}
+        {type = "fluid", name = "maraxsis-atmosphere", amount = 90, temperature = 25, ignored_by_stats = 90, ignored_by_productivity = 90}
     },
     enabled = false,
     main_product = "maraxsis-atmosphere",
     show_amount_in_title = true,
     allow_decomposition = false,
     allow_productivity = true,
+    auto_recycle = false,
 }}

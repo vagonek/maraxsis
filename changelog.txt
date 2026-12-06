@@ -1,4 +1,1156 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.43.2
+Date: 2026-12-05
+  Bugfixes:
+    - only spawn fish around fishing towers on Maraxsis
+---------------------------------------------------------------------------------------------------
+Version: 1.43.1
+Date: 2026-12-05
+  Bugfixes:
+    - let the game roll fishing tower quality and add the seed's quality on top
+---------------------------------------------------------------------------------------------------
+Version: 1.43.0
+Date: 2026-12-05
+  Features:
+    - add an ooozma farming page to tips and tricks
+  Locale:
+    - fix the ooozma bait description
+---------------------------------------------------------------------------------------------------
+Version: 1.42.3
+Date: 2026-12-05
+  Bugfixes:
+    - Re-implemented asteroids in the orbit of Maraxsis, with big asteroids (like Aquilo) instead of medium asteroids (like Gleba)
+    - Updated the asteroid_spawn_definitions for Vulcanus and Fulgora connections to Maraxsis, using corrected asteroid ratios.
+---------------------------------------------------------------------------------------------------
+Version: 1.42.2
+Date: 2026-12-05
+  Bugfixes:
+    - Maraxsis orbit is shown in the space map
+---------------------------------------------------------------------------------------------------
+Version: 1.42.1
+Date: 2026-11-15
+  Bugfixes:
+    - crash caused by passivity check
+    - return demolishers made passive by 1.42.0 to the enemy force
+---------------------------------------------------------------------------------------------------
+Version: 1.42.0
+Date: 2026-11-13
+  Features:
+    - a matriarch's paths go barren when she dies
+    - add the ooozma matriarch enemy from the hypnosis branch
+    - coral and polylplasts grow along the matriarch paths
+    - fishing towers take modules and can be built on any surface
+    - matriarch paths follow the territories
+    - matriarch territories follow the trench
+    - placeholder matriarch attack
+    - the trench floor is verdant along the matriarch paths
+    - turrets leave wyrm matriarchs alone until one is attacked
+    - wyrm bait catches a specimen when a matriarch swims past
+    - wyrm bait matures automatically
+    - wyrm confinement cells now need fish food
+    - wyrm matriarchs never hunt for targets
+    - wyrm matriarchs patrol territories in the trench
+    - wyrmlings drift around a matriarch
+  Bugfixes:
+    - a fishing tower in the trench doesn't farm tropical fish
+---------------------------------------------------------------------------------------------------
+Version: 1.41.2
+Date: 2026-11-13
+  Bugfixes:
+    - Fixed crash when using a railgun to destroy a pressure dome.
+  Locale:
+    - The maraxsis fish oil spitting recipe now states in the description that it only takes common science as ingredient.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.27
+Date: 2026-10-29
+  Features:
+    - Players may now pick between the fish rocket or a custom underwater rocket sprite.
+  Graphics:
+    - The Maraxsis rocket silo now uses the 2.0 rocket silo sprite
+---------------------------------------------------------------------------------------------------
+Version: 1.40.26
+Date: 2026-10-27
+  Balancing:
+    - Increased yield from stone centrifuging by 10 times.
+  Bugfixes:
+    - Fixed that the crusher did not produce pollution or require heating on aquilo for factorio versions >= 2.1.24
+---------------------------------------------------------------------------------------------------
+Version: 1.40.25
+Date: 2026-10-27
+  Compatibility:
+    - Added Even Pickier Dollies support for moving oversized steam turbines.
+    - Added Even Pickier Dollies support for moving pressure domes.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.24
+Date: 2026-10-23
+  Changes:
+    - Added a warning when loading saves created before the Factorio 2.1 version of Maraxsis.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.23
+Date: 2026-10-20
+  Changes:
+    - Enabled mirroring on the regulator and oversized steam turbine so they can be flipped
+---------------------------------------------------------------------------------------------------
+Version: 1.40.22
+Date: 2026-10-20
+  Compatibility:
+    - Raised required PlanetsLib version to 2.2.1.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.21
+Date: 2026-10-20
+  Balancing:
+    - Geothermal sulfur now consumes brackish water instead of lava. Crafting time buffed from 3sec -> 2sec.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.20
+Date: 2026-10-20
+  Bugfixes:
+    - Fixed crash on load.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.19
+Date: 2026-10-20
+  Bugfixes:
+    - Added additional check to see if mining drills were deleted by another mod between being declared a sand extractor and when checked by Maraxsis in data-final-fixes.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.18
+Date: 2026-10-20
+  Bugfixes:
+    - FIxed a softlock in any planet start. Removed quality 3 modules from the hydro plant crafting recipe.
+    - With any planet start, fixed softlock due to inability to craft iron gears.
+    - With any planet start, fixed softlock due to inability to craft steel.
+    - With any planet start, several endgame technologies had duplicate hydro science packs in the cost definition.
+    - WIth any planet start, several endgame technologies had duplicate hydro science packs in the cost definition.
+  Changes:
+    - With any planet start, the steam power technology now requires the hydro plant technology instead of the concrete technology.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.17
+Date: 2026-10-20
+  Balancing:
+    - With any planet start, more technologies now require hydraulic science packs.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.16
+Date: 2026-10-20
+  Balancing:
+    - With any planet start, moved advanced casting recipes back to vulcanus. Maraxsis now only unlocks the bare minium foundry casting recipes.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.15
+Date: 2026-10-20
+  Balancing:
+    - Increased the yield from any planet start carbon fiber hand crafting by 10x.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.14
+Date: 2026-10-20
+  Bugfixes:
+    - Fixed softlock in any planet start due to normal quality calcite not being obtainable.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.13
+Date: 2026-10-19
+  Balancing:
+    - With any planet start, reordered the tech tree to prevent extreme tedious manual sulfur harvesting.
+    - With any planet start, wyrm confinement is now unlocked with chemical science rather than logistic science.
+  Changes:
+    - Added 1 geothermal generator to the any planet start starting items.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.12
+Date: 2026-10-19
+  Balancing:
+    - Convert maraxsis start carbon fiber recipe to hand crafting only.
+    - Restrict all recipes added by maraxsis start to be crafted on maraxsis.
+  Bugfixes:
+    - The maraxsis start tungsten ore dissolution recipe is now marked as auto_recycle false.
+  Changes:
+    - Reverted any planet start's changes to the stone centrifuging technology.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.11
+Date: 2026-10-19
+  Balancing:
+    - A breath of fresh air can now only be constructed on maraxsis.
+    - When using any planet start, added an alternative (manual) source of calcite to aid in researching inital crushers.
+    - When using any planet start, the breath of fresh air now generates infinite atmosphere per second, rather than 60/sec.
+  Changes:
+    - The breath of fresh air can no longer be recycled.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.10
+Date: 2026-10-19
+  Compatibility:
+    - Raised required PlanetsLib version to 2.1.2.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.9
+Date: 2026-10-19
+  Balancing:
+    - With any planet start, adjusted the low density structure technology to be green science rather than blue science.
+    - With any planet start, crusher is now unlocked earlier in progression with the low density structure technology rather than the space platform technology.
+  Bugfixes:
+    - Fixed softlock in any planet start by giving you 1 crusher.
+    - Fixed that the "legendary quality on maraxsis" tech did not consume any hydraulic science.
+    - WIth any planet start, the legendary quality tech now properly requires either cryogenic science packs or hydraulic science packs.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.8
+Date: 2026-10-19
+  Balancing:
+    - Cargo landing pads and cargo bays can now be placed inside pressure domes
+---------------------------------------------------------------------------------------------------
+Version: 1.40.7
+Date: 2026-10-19
+  Compatibility:
+    - All standard mining drills from all mods can now be used as sand extractors.
+    - Sand extractor scripting offloaded to PlanetsLib. PlanetsLib version bumped to 2.1.0.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.6
+Date: 2026-10-18
+  Balancing:
+    - Removed "coal liquefaction" from project seadragon tech requirements.
+    - The "bio oil" recipe now returns heavy oil instead of light oil. It can also now be additionally performed inside a chemical reactor. Removed petroleum gas cracking to heavy oil.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.5
+Date: 2026-10-18
+  Balancing:
+    - Salt requirement in the hydraulic science recipe is changed from -1 quality to +1 quality.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.4
+Date: 2026-10-18
+  Balancing:
+    - Increased the max health of Conduit to 300. Increased the heating energy to 1 MW.
+  Bugfixes:
+    - Adjusted scaling of conduit effectiveness to simplify estimations of overall effectiveness.. https://github.com/FluidNatalie/maraxsis/issues/34
+---------------------------------------------------------------------------------------------------
+Version: 1.40.3
+Date: 2026-10-18
+  Bugfixes:
+    - Stop Maraxsis Start from overwriting vanilla foundry/lubricant descriptions
+  Changes:
+    - Switched oversized steam turbines to be "generator" prototype instead of "fusion-generator".
+---------------------------------------------------------------------------------------------------
+Version: 1.40.2
+Date: 2026-10-18
+  Bugfixes:
+    - Fixed that the 5x robot energy usage did not apply in the trench.
+---------------------------------------------------------------------------------------------------
+Version: 1.40.1
+Date: 2026-10-17
+  Bugfixes:
+    - Shift-placing pressure domes on lava places foundation ghosts on the lava. https://github.com/FluidNatalie/maraxsis/issues/22
+  Locale:
+    - Changed warning message when a tile(eg. lava) conflicts with placing the pressure dome. https://github.com/FluidNatalie/maraxsis/issues/22
+---------------------------------------------------------------------------------------------------
+Version: 1.40.0
+Date: 2026-10-17
+  Features:
+    - bundle Maraxsis Start as an Any Planet Start option
+---------------------------------------------------------------------------------------------------
+Version: 1.39.23
+Date: 2026-10-17
+  Bugfixes:
+    - Blocked productivity on atmosphere barrelling recipes
+---------------------------------------------------------------------------------------------------
+Version: 1.39.22
+Date: 2026-10-15
+  Bugfixes:
+    - K2SO: Fixed singularity research data recipe.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.21
+Date: 2026-10-15
+  Compatibility:
+    - Raised required Factorio version to 2.1.22 and fixed crashes related to breaking changes.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.20
+Date: 2026-10-12
+  Graphics:
+    - Replaced four fluid icons that were already mipmapped that were erroenously processed by a mipmapping script.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.19
+Date: 2026-10-11
+  Graphics:
+    - Mipmapped all item and technology icons.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.18
+Date: 2026-10-06
+  Bugfixes:
+    - "Shrinkflation" recipe now can set quality.
+    - Changed default keybind of "Switch to the trench" to "command/ctrl + right click" to fix conflicting keybind with Spidertrons Enhanced. https://github.com/FluidNatalie/maraxsis/issues/26
+---------------------------------------------------------------------------------------------------
+Version: 1.39.17
+Date: 2026-10-05
+  Bugfixes:
+    - Fixed crash on placing pressure domes via blueprints. https://github.com/FluidNatalie/maraxsis/issues/27
+  Graphics:
+    - Dome sprites are now split between a base sprite and a cage sprite. The cage sprite can be disabled with "Hide Tall Entities," and when hovering on a dome, only the cage sprite is hidden. Thank you KaueNP for the new sprites!
+---------------------------------------------------------------------------------------------------
+Version: 1.39.16
+Date: 2026-10-05
+  Bugfixes:
+    - Fixed crash on placing pressure domes via blueprints. https://github.com/FluidNatalie/maraxsis/issues/27
+---------------------------------------------------------------------------------------------------
+Version: 1.39.15
+Date: 2026-10-02
+  Balancing:
+    - Doubled damage dealt by drowning. Flying armor provides 50% drowning resistance.
+    - Fish have a "Drowning" damage resistance of 100%.
+  Graphics:
+    - Greatly increased the amount of bubbles generated by swimming players and by submarines.
+  Sounds:
+    - Drowning sound played when player takes drowning damage.
+    - Replaced mech armor flying sounds when swimming on Maraxsis with distorted variants designed to sound like the sound was recorded underwater.
+  Changes:
+    - Drowning damage is now applied properly as damage of a distinct type. Drowning damage type added to the game.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.14
+Date: 2026-10-02
+  Bugfixes:
+    - a fishing tower's planting squares are green where fish can grow
+    - coral trees no longer stop a fishing tower planting
+---------------------------------------------------------------------------------------------------
+Version: 1.39.13
+Date: 2026-09-30
+  Graphics:
+    - Player-driven submarines now produce a large number of bubbles when changing levels.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.12
+Date: 2026-09-30
+  Changes:
+    - Submarines now collide against trench falls with more force.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.11
+Date: 2026-09-30
+  Bugfixes:
+    - Fixed crash on entering dome supplied with atmosphere.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.10
+Date: 2026-09-29
+  Changes:
+    - Refactored dome script to make additional dome sizes possible.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.9
+Date: 2026-09-29
+  Optimizations:
+    - Dome opacity change on focus now updates every tick. The associated scripts now run with an overall reduced performance cost, especially as player count and dome count increases.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.8
+Date: 2026-09-29
+  Optimizations:
+    - Improved performance of domes in multiplayer and when no players are looking at surfaces with domes on them.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.7
+Date: 2026-09-28
+  Balancing:
+    - Reduced the glass pane cost of pressure domes to 1000.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.6
+Date: 2026-09-26
+  Locale:
+    - Minor correction to zh-CN locale. By edwardchenchen.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.5
+Date: 2026-09-25
+  Optimizations:
+    - All enemies are filtered out of "on entity died" events to improve performance.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.4
+Date: 2026-09-22
+  Optimizations:
+    - reduce tropical fish spawn rate and focus them in reefs
+---------------------------------------------------------------------------------------------------
+Version: 1.39.3
+Date: 2026-09-22
+  Compatibility:
+    - Raised required Factorio version to 2.1.20 and updated changes to entity/item fuel categories to work around 2.1.20's breaking changes.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.2
+Date: 2026-09-21
+  Changes:
+    - Improved the oxygen meter. Slightly raised the thickness of the bar to make the label fit better. When the bar is fully filled, the bar is blue. As your oxygen drains, the bar's color starts green and slowly turns red.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.1
+Date: 2026-09-21
+  Compatibility:
+    - Added compatibility with Workshop Science.
+---------------------------------------------------------------------------------------------------
+Version: 1.39.0
+Date: 2026-09-21
+  Features:
+    - Added button and hotkey to remote view on Maraxsis to quickly switch between the surface and trench. Replaces the previous "Open maraxsis trench to remote view" interaction.
+  Bugfixes:
+    - Fixed crash that would occur when a dome's regulator cannot be placed.
+---------------------------------------------------------------------------------------------------
+Version: 1.38.1
+Date: 2026-09-20
+  Optimizations:
+    - only rewrite the trench map seed when it is wrong
+---------------------------------------------------------------------------------------------------
+Version: 1.38.0
+Date: 2026-09-19
+  Features:
+    - Machines that need a pressure dome can now be built on the seabed, where they are flooded. Domes can be mined with machines inside; those machines flood until a new dome is built over them. Accumulators and heat pipes now work on the seabed.
+  Optimizations:
+    - All events that involve entity destruction now filter out asteroid destroy events. Should improve performance on large saves.
+---------------------------------------------------------------------------------------------------
+Version: 1.37.0
+Date: 2026-09-18
+  Features:
+    - Enabled migration support in both directions between Modern and Classic.
+  Bugfixes:
+    - Geothermal generators can no longer be placed on water and must be placed on lava
+---------------------------------------------------------------------------------------------------
+Version: 1.36.3
+Date: 2026-09-17
+  Bugfixes:
+    - Undid all modifications to global 'table' table, relying on localized table modifications instead.
+---------------------------------------------------------------------------------------------------
+Version: 1.36.2
+Date: 2026-09-15
+  Compatibility:
+    - Don't add fuel value to Crude Oil and similar
+---------------------------------------------------------------------------------------------------
+Version: 1.36.1
+Date: 2026-09-14
+  Balancing:
+    - Remove Fish Oil as ingredient for Super Sealant Substance
+---------------------------------------------------------------------------------------------------
+Version: 1.36.0
+Date: 2026-09-14
+  Features:
+    - Nukes in the trench's lava biome now leave lava
+    - Nukes now leave nuked seabed on Maraxsis and in the trench. It keeps the same building rules as the seabed around it.
+  Bugfixes:
+    - Nukes and big cliff explosives no longer leave dust floating over the trench entrance on Maraxsis.
+    - the Fat Man now works the same way regular nukes do - Vulcanus gets lava, Aquilo gets ocean
+    - The lava glow in the trench can no longer be destroyed
+---------------------------------------------------------------------------------------------------
+Version: 1.35.1
+Date: 2026-09-13
+  Balancing:
+    - Promethium quality recipes must now be done in space.
+---------------------------------------------------------------------------------------------------
+Version: 1.35.0
+Date: 2026-09-13
+  Features:
+    - Foundation can now be placed on lava in the trench. Paved lava behaves like the rest of the trench floor, so geothermal generators cannot be placed on it. Thank you Blushies!
+---------------------------------------------------------------------------------------------------
+Version: 1.34.61
+Date: 2026-09-12
+  Locale:
+    - Updated German locale. By Schlumpf8.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.60
+Date: 2026-09-11
+  Balancing:
+    - Deepsea research now only requires project seadragon to research.
+    - stellar-discovery-solar-system-edge now requires project-seadragon instead of deepsea-research
+    - The "fish breeding" technology is now required to research before visiting maraxsis.
+  Changes:
+    - Increased the pressure of maraxsis trench from 400000 -> 800000
+    - The "stellar-discovery-solar-system-edge" technology now requires hydraulic science packs.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.59
+Date: 2026-09-10
+  Compatibility:
+    - Added gvv support to assist in debugging.
+  Changes:
+    - Added remote interface returning Maraxsis storage.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.58
+Date: 2026-09-09
+  Balancing:
+    - Supercritical steam is now 10 times hotter. Oversized Steam turbine now consumes 1/10 as much supercritical steam as before.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.57
+Date: 2026-09-09
+  Balancing:
+    - Boosted the heavy oil requirement for super sealant substance from 25 to 200.
+    - Buffed maraxsis solar power in space from 75% to 150%
+    - Increased required energy consumption for the hydro plant from 2MW to 3MW.
+    - Reduced the required crafting time of maraxsis fish oil from 1 second to 0.25 seconds.
+  Changes:
+    - Hydro packs can now be converted to fish oil via hand crafting.
+    - Modified the entity icon for pressure dome lamp.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.56
+Date: 2026-09-09
+  Balancing:
+    - Reduced the cost of promethium quality techs.
+  Bugfixes:
+    - Fixed geothermal generator and oversized steam turbine duct connections having wrong max extent length.
+    - Fixed nuclear ground creating buildable nuclear tiles on maraxsis.
+  Changes:
+    - Updated minimum required factorio version from 2.1.9 to 2.1.12
+---------------------------------------------------------------------------------------------------
+Version: 1.34.55
+Date: 2026-09-09
+  Compatibility:
+    - Removed incompatibility flag with fluid must flow grid.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.54
+Date: 2026-09-09
+  Balancing:
+    - The duct intake and duct exhaust pumps now both require 200kW of power.
+  Bugfixes:
+    - Fixed crash when vesta h2o recipe was removed. Resolves https://github.com/notnotmelon/maraxsis/issues/419
+    - Fixed supercritical steam would explode your cryo plant.
+    - Fixed that the drowning protection afforded by abyssal diving gear was nonfunctional.
+    - The maraxsis fish oil hidden recipe is now actually hidden.
+  Changes:
+    - Updated author list and homepage link.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.53
+Date: 2026-09-09
+  Changes:
+    - Null release to test autorelease script. First update under new ownership.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.52
+Date: 2026-08-10
+  Changes:
+    - Fixed crash: Error while loading ambient-sound prototype "maraxsis-hero-track"
+---------------------------------------------------------------------------------------------------
+Version: 1.34.51
+Date: 2026-07-14
+  Graphics:
+    - Used spritter to optimize png file size. Saved 8.86MB
+---------------------------------------------------------------------------------------------------
+Version: 1.34.50
+Date: 2026-07-14
+  Compatibility:
+    - With vesta installed, merge their h2o water recipe with ours.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.49
+Date: 2026-07-14
+  Changes:
+    - Overhauled the "limestone processing" recipe. Removed stone byproduct. Recipe category moved to the crusher. Now outputs random qualities of calcite.
+    - The "effect transmission 2" technology now requires "epic quality" to research.
+    - The "legendary quality" technology can now be researched using either hydraulic or cryogenic science packs.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.48
+Date: 2026-07-13
+  Balancing:
+    - The "limestone processing" recipe now automatically tiers up all outputs.
+  Compatibility:
+    - Added compat with muluna's "big rocket silo". Resolves https://github.com/notnotmelon/maraxsis/issues/417
+---------------------------------------------------------------------------------------------------
+Version: 1.34.47
+Date: 2026-07-13
+  Bugfixes:
+    - Sand extractors are no longer always placed facing north. Resolves https://github.com/notnotmelon/maraxsis/issues/48
+    - Sand extractors can no longer be built inside pressure domes.
+    - Sand extractors can no longer be placed outside the player's build range.
+    - Sand extractors now count towards the "built" tab on production flow graph.
+  Locale:
+    - Updated README.md
+---------------------------------------------------------------------------------------------------
+Version: 1.34.46
+Date: 2026-07-13
+  Balancing:
+    - Limestone now gains +1 quality tier as it spoils from coral. Resolves https://github.com/notnotmelon/maraxsis/issues/415
+---------------------------------------------------------------------------------------------------
+Version: 1.34.45
+Date: 2026-07-13
+  Compatibility:
+    - With planetslib installed, automatically add all pressure dome recipes to glass productivity technology.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.44
+Date: 2026-07-12
+  Graphics:
+    - Added various trenches, continential shelves, and algal blooms to maraxsis space view.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.43
+Date: 2026-07-12
+---------------------------------------------------------------------------------------------------
+Version: 1.34.42
+Date: 2026-07-12
+  Graphics:
+    - Added more clouds to maraxsis space view.
+  Changes:
+    - If a pipe explodes due to supercritical steam, the script then checks all other pipes on the entire surface for supercritical steam.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.41
+Date: 2026-07-12
+  Bugfixes:
+    - Fixed a crash involving hydro plants placed inside the trench.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.40
+Date: 2026-07-12
+  Bugfixes:
+    - Fixed an exploit allowing you to put supercritical steam in normal pipes.
+    - Fixed science was uncraftable due to hydro plant exploding with supercritical steam.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.39
+Date: 2026-07-12
+  Graphics:
+    - Updated maraxsis space graphic.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.38
+Date: 2026-07-12
+  Balancing:
+    - The hydraulic science pack now requires supercritical steam instead of saline water.
+  Graphics:
+    - Added on-approach graphics for when you are sitting in a spaceship above maraxsis.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.37
+Date: 2026-07-12
+  Locale:
+    - Updated LICENSE.md
+---------------------------------------------------------------------------------------------------
+Version: 1.34.36
+Date: 2026-07-11
+  Balancing:
+    - Solar panels in maraxsis orbit now only function at 75% output. (was 150%)
+    - Solar panels on maraxsis surface now only function at 50% output. (was 100%)
+---------------------------------------------------------------------------------------------------
+Version: 1.34.35
+Date: 2026-07-11
+  Bugfixes:
+    - Fixed invisible rocket silo rocket.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.34
+Date: 2026-07-11
+  Balancing:
+    - The pressure dome now requires 5000 glass instead of 500.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.33
+Date: 2026-07-11
+  Graphics:
+    - Return of the fish rocket.
+  Locale:
+    - Updated CREDITS.md
+    - Updated description for liquid atmosphere fluid.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.32
+Date: 2026-07-11
+  Balancing:
+    - When crafting hydraulic science, the salt quality is tiered down by 1 stage.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.31
+Date: 2026-07-11
+  Balancing:
+    - Increased crafting times for promethium quality recipes.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.30
+Date: 2026-07-11
+  Locale:
+    - Updated the description for piscary tech.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.29
+Date: 2026-07-11
+  Balancing:
+    - Omega 3 can no longer be crafted in the cryo plant. Moved to hydro plant.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.28
+Date: 2026-07-11
+  Balancing:
+    - Crafting nutrients from tropical fish will now decrease the quality of those nutrients by 1 tier.
+    - Promethium quality recipes now require bioflux instead of nutrients.
+  Bugfixes:
+    - Fixed incorrect factoriopedia sorting for the maraxsis planet icon. Resolves https://github.com/notnotmelon/maraxsis/issues/414
+    - The omega 3 technology now depends on legendary quality rather than epic quality.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.27
+Date: 2026-07-11
+  Translation:
+    - Update locale.cfg for version 1.34.21 ([#412](https://github.com/notnotmelon/maraxsis/issues/412))
+---------------------------------------------------------------------------------------------------
+Version: 1.34.26
+Date: 2026-07-11
+  Balancing:
+    - Vitamin infused agricultural and hydraulic science now requires uncommon and epic nutrients respectively.
+  Changes:
+    - Big cliff explosives are now always crafted at legendary quality, however they can no longer be recycled.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.25
+Date: 2026-07-11
+  Balancing:
+    - Buffed the pipe bomb recipe. Now grants 2 grenades and adds 1 tier of quality.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.24
+Date: 2026-07-11
+  Bugfixes:
+    - Fixed that shrinkflation was marked as a "recyclable" recipe.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.23
+Date: 2026-07-11
+  Balancing:
+    - Crafting omega 3 fatty acids now requires legendary nutrients.
+  Compatibility:
+    - If extra quality tiers are installled, limit the scaling factor of omega 3 techs to 2x rather than 10x. Fixes having like 10T sciences packs or whatever.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.22
+Date: 2026-07-11
+  Balancing:
+    - Hydraulic science must now be crafted in the trench.
+  Bugfixes:
+    - Fixed crash "not enough letters"
+    - When using mods that add additional quality tiers, fixed that the generated omega 3 techs would require no science packs.
+  Locale:
+    - Updated credits.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.21
+Date: 2026-07-10
+  Balancing:
+    - Crafting reinforced glass now loses one tier of quality.
+    - Fusion reactors are now unbanned on maraxsis.
+    - Glass can now optionally be made inside a hydro plant.
+    - Quality module 3 is now a required resesearch prereq for maraxsis.
+    - The hydro plant now requires 1 quality module t3 to craft.
+  Compatibility:
+    - Switched to using the base game recycling recipe generation for glass recycling instead of my jank homerolled solution.
+  Locale:
+    - Improved the visuals of the tips and tricks.
+    - Updated the faq to mention needing to bring quality modules.
+    - Updated tips and tricks machine list to include a section on lava-placable machines.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.20
+Date: 2026-07-10
+  Compatibility:
+    - Added compat with the "science tab" mod. Resolves https://github.com/notnotmelon/maraxsis/issues/410
+    - Fixed crash when running k2 without k2so. Resolves https://github.com/notnotmelon/maraxsis/issues/410
+---------------------------------------------------------------------------------------------------
+Version: 1.34.19
+Date: 2026-07-10
+  Compatibility:
+    - Removed a bunch of mod incompatibility flags.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.18
+Date: 2026-07-10
+  Balancing:
+    - Buffed shrinkflation. Now always accepts normal quality sand.
+  Compatibility:
+    - quality feature flag is now required
+  Locale:
+    - Made the locale for promethium quality recipes more clear.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.17
+Date: 2026-07-10
+  Changes:
+    - increased the stack size of the geothermal generator to 5
+---------------------------------------------------------------------------------------------------
+Version: 1.34.16
+Date: 2026-07-10
+  Balancing:
+    - Buffed deepsea research. Now returns uncommon quality at a minimum.
+  Graphics:
+    - Updated the recipe icon for shrinkflation.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.15
+Date: 2026-07-10
+  Changes:
+    - Moved holmium recrystalization unlock from holmium processing to effect transmission 2.
+    - The conduit recipe no longer requires processing units. Switched to superconductors.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.14
+Date: 2026-07-10
+  Compatibility:
+    - The quality mod is changed to be a required dependency.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.13
+Date: 2026-07-10
+  Changes:
+    - Added a fake fish oil recipe that can be used by planners such as YAFC and factory planner.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.12
+Date: 2026-07-10
+  Balancing:
+    - Relaxed surface conditions on all geothermal processes. Should be possible on any planet with lava.
+    - Sped up the recipe speed of supercritical steam cooling by 20x
+    - Swapped water for steam in bio oil recipe.
+  Graphics:
+    - Added a recipe icon for bio oil.
+    - Added a recipe icon for shrinkflation.
+    - Updated fluid icon for supercritical steam.
+    - Updated recipe icon for geothermal sulfur.
+  Changes:
+    - The oversized steam turbine no longer requires atmosphere to run (but must still be placed in a dome).
+---------------------------------------------------------------------------------------------------
+Version: 1.34.11
+Date: 2026-07-10
+  Changes:
+    - Removed fish oil cracking. Replaced with bio oil.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.10
+Date: 2026-07-10
+  Balancing:
+    - Buffed light oil output from fish oil cracking 80->120
+    - Quality fish food now yields quality tropical fish.
+    - The maraxsis salt filter cleaning recipe now always adds +1 (fixed) tier of quality to the resulting filter, even if ran inside a chemical plant. This means that eventually the entire chain will be legendary.
+  Graphics:
+    - Added an in-world quality icon for fishing "plants".
+  Locale:
+    - Added a localized description to fish food.
+  Changes:
+    - Fish oil cracking recipe unlock moved from "hydraulic science pack" to "project seadragon"
+---------------------------------------------------------------------------------------------------
+Version: 1.34.9
+Date: 2026-07-10
+  Balancing:
+    - Added a new recipe to combine fish food with sand to decrease its quality.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.8
+Date: 2026-07-10
+  Locale:
+    - Updated the faq to remove mentions of the pressure vessels.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.7
+Date: 2026-07-10
+  Balancing:
+    - Salt electrolysis now tiers up the resulting salt by 1 stage.
+    - Salt filter cleaning now tiers down the resulting salt filter by one stage, however it also tiers up the resulting carbon fiber by one stage.
+  Locale:
+    - Added back discord link to README.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.6
+Date: 2026-07-10
+  Compatibility:
+    - With k2, crafting hydraulic science packs from hydraulic research data will lose one tier of quality on the pack.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.5
+Date: 2026-07-10
+  Balancing:
+    - Nerfed the amount of omega 3 returned per craft from 80 -> 30. Adjusted water requirement 160 -> 90
+    - The glass productivity technology now also effects crafting of pressure domes.
+  Sounds:
+    - Added inventory move sound effects for fish oil.
+  Locale:
+    - Added a localized description for glass productivity tech.
+    - Added a tech description for stone centrifuging.
+    - Added description for liquid atmosphere fluid.
+  Changes:
+    - Added a new recipe subgroup for advanced maraxsis fluids.
+    - Added a new recipe subgroup for omega 3.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.4
+Date: 2026-07-10
+  Compatibility:
+    - Added a startup constant for other mods to disable degredation mechanic. Resolves https://github.com/notnotmelon/maraxsis/issues/409
+---------------------------------------------------------------------------------------------------
+Version: 1.34.3
+Date: 2026-07-10
+  Bugfixes:
+    - Fixed not being able to connect pipe networks with supercritical steam. Resolves https://github.com/notnotmelon/maraxsis/issues/407
+---------------------------------------------------------------------------------------------------
+Version: 1.34.2
+Date: 2026-07-10
+  Bugfixes:
+    - Fixed crash with krastorio 2
+---------------------------------------------------------------------------------------------------
+Version: 1.34.1
+Date: 2026-07-09
+  Balancing:
+    - Added nutrients to promethium quality recipes.
+---------------------------------------------------------------------------------------------------
+Version: 1.34.0
+Date: 2026-07-09
+  Features:
+    - Added omega-3 fatty acids. A new fluid that will help improve the quality and longevity of your science packs.
+    - Replaced promethium productivity with promethium quality.
+    - Reworked hydraulic science. Now loses 1 quality tier when launched as rocket payload. "spoils" into fish oil at -1 quality.
+  Balancing:
+    - The deepsea research technology no longer requires liquid atmosphere to be researched.
+  Compatibility:
+    - Added the "AsteroidBelt" mod as a recommended dependency.
+    - Fixed crashes when the quality mod is removed.
+    - removed recommended dependency on asteroid belt mod
+    - With k2 installed, the hydro plant can now run fluid filtration recipes.
+    - With krastorio 2, hydraulic science packs lose 1 tier of quality when crafting them from research data.
+  Graphics:
+    - Redid the graphics for the hydraulic tech card
+    - Removed one of the wyrm specimen item icon variants.
+  Changes:
+    - Removed research vessels.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.12
+Date: 2026-07-08
+  Compatibility:
+    - Now using PlanetsLib_recipe_productivity_effects
+    - Now using PlanetsLib.restrict_surface_conditions
+    - Switched to using PlanetsLib:extend
+  Bugfixes:
+    - Fixed that the temperature output for supercritical steam cooling was not specified.
+  Locale:
+    - Improved clarity for oversized steam turbine description.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.11
+Date: 2026-07-08
+  Compatibility:
+    - Fixed k2 rare metal ore could generate onto the trench entrance.
+  Changes:
+    - Removed the "decal" collision layer. Resolves https://github.com/notnotmelon/maraxsis/issues/378
+---------------------------------------------------------------------------------------------------
+Version: 1.33.10
+Date: 2026-07-08
+  Compatibility:
+    - Exposed the research vessel pressurize function. Resolves https://github.com/notnotmelon/maraxsis/issues/372
+---------------------------------------------------------------------------------------------------
+Version: 1.33.9
+Date: 2026-07-08
+  Bugfixes:
+    - Fixed load error with k2
+---------------------------------------------------------------------------------------------------
+Version: 1.33.8
+Date: 2026-07-08
+  Compatibility:
+    - With k2 installed, use k2 standardized stack sizes
+---------------------------------------------------------------------------------------------------
+Version: 1.33.7
+Date: 2026-07-08
+  Compatibility:
+    - Removed line of code replacing maraxsis sand with krastorio sand. Apparently not needed anymore.
+  Bugfixes:
+    - Maraxsis liquid atmosphere decompression is no longer counted in the stats menu or effected by productivity.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.6
+Date: 2026-07-08
+  Balancing:
+    - Salt electrolysis can no longer be performed in a chemical plant. It is instead moved to the EM plant.
+  Compatibility:
+    - All krastorio endgame techs now require hydraulic science pack.
+    - The k2 advanced chemical plant can now be built on the ocean floor.
+    - With k2 installed, the k2 geothermal energy tech is renamed to geothermal energy mk01 and is now a tech prerequsite to visit maraxsis.
+    - With krastorio, allow salt electrolysis in K2's electrolysis plant and Space Age's electromagnetic plant.
+  Changes:
+    - Edited maraxsis' orbit so that it no longer shares an orbit with nauvis.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.5
+Date: 2026-07-08
+  Compatibility:
+    - Added incompatibility with "force-fmf-grid" mod.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.4
+Date: 2026-07-08
+  Balancing:
+    - Fusion reactors are now banned on maraxsis.
+  Compatibility:
+    - The "quality" mod is no longer required. Moved to an optional dependency.
+---------------------------------------------------------------------------------------------------
+Version: 1.33.3
+Date: 2026-07-08
+  Compatibility:
+    - Fixed planetslib hydro plant hotswap not working in factorissimo trench buildings.
+  Bugfixes:
+    - Fixed softlock where you could get stuck inside the regulator with no way to mine the dome.
+  Changes:
+    - Reverted fluidbox changes to hydro plant. Resolves https://github.com/notnotmelon/maraxsis/issues/404
+    - Reverted fluidbox changes to the regulator. Resolves https://github.com/notnotmelon/maraxsis/issues/399
+---------------------------------------------------------------------------------------------------
+Version: 1.33.2
+Date: 2026-07-08
+  Features:
+    - Added geothermal generators.
+    - Removed salt reactors.
+    - Removed molten salt.
+  Changes:
+    - The oversized steam turbine now consumes 720 fluid/sec (was previously 300/sec). Actual power production unchanged.
+  Bugfixes:
+    - Fixed hydro plant recipe categories making bootstrap impossible
+---------------------------------------------------------------------------------------------------
+Version: 1.33.1
+Date: 2026-07-06
+  Locale:
+    - removed some old locale strings
+  Changes:
+    - edited the fluidboxes for the hydro plant. replaced two of the standard pipe inputs with duct inputs. fwf pipes are now required for some recipes
+    - edited the fluidboxes of the regulator. two of the atmosphere inputs are now connectable directly to fmf ducts
+    - the salt reactor and oversized steam turbine now connect directly to ducts
+---------------------------------------------------------------------------------------------------
+Version: 1.33.0
+Date: 2026-07-06
+  Features:
+    - Added an oxygen bar UI element while on maraxsis
+  Balancing:
+    - abyssal diving gear now only provides breath damage protection if the equipment is powered
+    - pressure domes now only restore your breath if the regulator has atmosphere
+    - submarines now only restore your breath if they have fuel
+  Changes:
+    - Breath restoring items now gradually restore breath rather than all at once
+---------------------------------------------------------------------------------------------------
+Version: 1.32.9
+Date: 2026-07-06
+  Compatibility:
+    - fixed that singularity research data was uncraftable in the k2so quantum computer. resolves https://github.com/notnotmelon/maraxsis/issues/379
+---------------------------------------------------------------------------------------------------
+Version: 1.32.8
+Date: 2026-07-06
+  Bugfixes:
+    - Fixed broken migration involving rocket silos
+---------------------------------------------------------------------------------------------------
+Version: 1.32.7
+Date: 2026-07-06
+  Bugfixes:
+    - Fixed migration error in planetslib script.
+---------------------------------------------------------------------------------------------------
+Version: 1.32.6
+Date: 2026-07-06
+  Compatibility:
+    - Replaced all rocket silo scripts and Maraxsis' exclusive rocket silo entity with PlanetsLib rocket part recipe assignment, whose code is itself forked from an older version of Maraxsis' rocket silo script.
+---------------------------------------------------------------------------------------------------
+Version: 1.32.5
+Date: 2026-07-05
+  Compatibility:
+    - Added hard dependancy on the planetslib mod. Thanks roc!
+  Bugfixes:
+    - Fixed crash involving the salt reactor
+---------------------------------------------------------------------------------------------------
+Version: 1.32.4
+Date: 2026-07-05
+  Bugfixes:
+    - Fixed pressure dome not properly disabling machines in some cases. Resolves https://github.com/notnotmelon/maraxsis/issues/392
+---------------------------------------------------------------------------------------------------
+Version: 1.32.3
+Date: 2026-07-05
+  Bugfixes:
+    - [salt-reactor] replace invalid neighbours access with fluid-box connection lookup
+---------------------------------------------------------------------------------------------------
+Version: 1.32.2
+Date: 2026-07-05
+  Bugfixes:
+    - Fixed Crash when placing uncommon quality dome. Resolves https://github.com/notnotmelon/maraxsis/issues/382
+---------------------------------------------------------------------------------------------------
+Version: 1.32.1
+Date: 2026-07-05
+  Compatibility:
+    - Fixed compatibility with aai industry.
+  Changes:
+    - Removed various redundant crafting categories for the hydro plant. Now only using 'maraxsis-hydro-plant'
+---------------------------------------------------------------------------------------------------
+Version: 1.32.0
+Date: 2026-07-05
+  Features:
+    - Updated to 2.1
+  Balancing:
+    - holmium-recrystalization is now crafted in the hydro plant. was previously either assembling machine 2 or assembling machine 3
+    - regulators now consume 5x as much energy. however, they can also charge robobots 5x faster.
+    - Robots now consume 5x energy on maraxsis. Was previously 0.01x
+    - the regulator can now charge 8 robots at once instead of 4
+  Compatibility:
+    - Added hard dependency on the quality mod.
+    - Removed optional dependency on py stellar expedition for now.
+  Locale:
+    - improved description for fishing tower
+    - Updated description for fishing tower to be a bit more clear how it works.
+---------------------------------------------------------------------------------------------------
+Version: 1.31.9
+Date: 2026-06-28
+  Compatibility:
+    - Krastorio 2.0/Spaced Out - Soft-type the property to avoid errors if effect_receiver and/or base_effect is not present which soft-defaults to nil thus game-engine defaults. ([#386](https://github.com/notnotmelon/maraxsis/issues/386))
+---------------------------------------------------------------------------------------------------
+Version: 1.31.8
+Date: 2026-04-13
+  Locale:
+    - add polish locale
+---------------------------------------------------------------------------------------------------
+Version: 1.31.7
+Date: 2026-03-22
+  Locale:
+    - update uk locale.cfg ([#376](https://github.com/notnotmelon/maraxsis/issues/376))
+---------------------------------------------------------------------------------------------------
+Version: 1.31.6
+Date: 2026-02-07
+  Compatibility:
+    - Added optional dependancy on Krastorio2-spaced-out. Resolves https://github.com/notnotmelon/maraxsis/issues/371
+---------------------------------------------------------------------------------------------------
+Version: 1.31.5
+Date: 2026-02-01
+  Locale:
+    - Update czech locale.cfg for version 1.31.4 ([#370](https://github.com/notnotmelon/maraxsis/issues/370))
+---------------------------------------------------------------------------------------------------
+Version: 1.31.4
+Date: 2026-01-27
+  Bugfixes:
+    - Fixed  startup crash with angel/bobs mods. Resolves https://github.com/notnotmelon/maraxsis/issues/368
+---------------------------------------------------------------------------------------------------
+Version: 1.31.3
+Date: 2026-01-27
+  Locale:
+    - Fix Russian Mistranslations ([#369](https://github.com/notnotmelon/maraxsis/issues/369))
+---------------------------------------------------------------------------------------------------
+Version: 1.31.2
+Date: 2026-01-19
+  Graphics:
+    - Changed the graphics of rocket silo.
+---------------------------------------------------------------------------------------------------
+Version: 1.31.1
+Date: 2026-01-19
+  Compatibility:
+    - Fixed crash with SchallAlienTech
+---------------------------------------------------------------------------------------------------
+Version: 1.31.0
+Date: 2026-01-19
+  Features:
+    - Added music! Contains nine tracks. Three for the trench, five for the surface, and one hero track. Major credit to fluidnatalie!
+---------------------------------------------------------------------------------------------------
+Version: 1.30.73
+Date: 2026-01-19
+  Compatibility:
+    - The pressure dome is now ignored by mouse over construction. Resolves https://github.com/notnotmelon/maraxsis/issues/312
+---------------------------------------------------------------------------------------------------
+Version: 1.30.72
+Date: 2026-01-19
+  Bugfixes:
+    - Fixed fuel inside burner equipment grids would be deleted when teleporting to maraxsis. Resolves https://github.com/notnotmelon/maraxsis/issues/322
+---------------------------------------------------------------------------------------------------
+Version: 1.30.71
+Date: 2026-01-19
+  Bugfixes:
+    - Fixed crash with K2: Spaced out. Resolves https://github.com/notnotmelon/maraxsis/issues/365
+---------------------------------------------------------------------------------------------------
+Version: 1.30.70
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed can't connect pressure dome wire to a combinator output side (only input side). Resolves https://github.com/notnotmelon/maraxsis/issues/340
+---------------------------------------------------------------------------------------------------
+Version: 1.30.69
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed being able to stack infinite dome ghosts in the same spot. Resolves https://github.com/notnotmelon/maraxsis/issues/359
+---------------------------------------------------------------------------------------------------
+Version: 1.30.68
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed maraxsis mining drill collision mask changes not respecting the `next_upgrade` field. Resolves https://github.com/notnotmelon/maraxsis/issues/342
+---------------------------------------------------------------------------------------------------
+Version: 1.30.67
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed incorrect recycling recipe for vechicle docks. Resolves https://github.com/notnotmelon/maraxsis/issues/351
+---------------------------------------------------------------------------------------------------
+Version: 1.30.66
+Date: 2026-01-18
+  Compatibility:
+    - Fixed crash with Shchierbin. Resolves https://github.com/notnotmelon/maraxsis/issues/353
+---------------------------------------------------------------------------------------------------
+Version: 1.30.65
+Date: 2026-01-18
+  Compatibility:
+    - Fixed crash when combined with Water-refining. Resolves https://github.com/notnotmelon/maraxsis/issues/352
+  Bugfixes:
+    - Fixed crash with krastorio 2 compatiblity. Resolves https://github.com/notnotmelon/maraxsis/issues/345
+    - Fixed toolbelt equipment inventory bonus would be lost when a submarine submerges. Resolves https://github.com/notnotmelon/maraxsis/issues/341
+---------------------------------------------------------------------------------------------------
+Version: 1.30.64
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed crash with rubia. Resolves https://github.com/notnotmelon/maraxsis/issues/363
+---------------------------------------------------------------------------------------------------
+Version: 1.30.63
+Date: 2026-01-18
+  Compatibility:
+    - The hydro plant can once again void any fluid, regardless if cerys is installed or not.
+---------------------------------------------------------------------------------------------------
+Version: 1.30.62
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed trench generation getting corrupted in some cases. Resolves https://github.com/notnotmelon/maraxsis/issues/314
+---------------------------------------------------------------------------------------------------
+Version: 1.30.61
+Date: 2026-01-18
+  Bugfixes:
+    - Fixed desync involving rubia & abyssal diving gear. Resolves https://github.com/notnotmelon/maraxsis/issues/356
+---------------------------------------------------------------------------------------------------
+Version: 1.30.60
+Date: 2026-01-18
+  Locale:
+    - Fix Korean Mistranslations ([#361](https://github.com/notnotmelon/maraxsis/issues/361))
+---------------------------------------------------------------------------------------------------
+Version: 1.30.59
+Date: 2026-01-04
+  Locale:
+    - locale czech ([#355](https://github.com/notnotmelon/maraxsis/issues/355))
+    - Update Japanese locale ([#360](https://github.com/notnotmelon/maraxsis/issues/360))
+---------------------------------------------------------------------------------------------------
 Version: 1.30.58
 Date: 2025-10-10
   Compatibility:

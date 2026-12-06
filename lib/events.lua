@@ -1,5 +1,5 @@
 local events = {}
-
+local rro = require("__PlanetsLib__.lib.remove-replace-object")
 ---Drop-in replacement for script.on_event however it supports multiple handlers per event. You can also use 'on_built' 'on_destroyed' and 'on_init' as shortcuts for multiple events.
 ---@param event defines.events|defines.events[]|string
 ---@param f function
@@ -44,7 +44,33 @@ maraxsis.finalize_events = function()
 			script.on_init(f)
 			script.on_configuration_changed(f)
 		else
-			script.on_event(tonumber(event) or event, f)
+			local filter = nil
+
+			if rro.contains(maraxsis.events.on_destroyed(),tonumber(event) or event) then
+				filter = {
+					--{mode="and",filter = "type",type="simple-entity",invert=true},
+					--{mode="and",filter = "type",type="tree",invert=true},
+					--{mode="and",filter = "type",type="plant",invert=true},
+					{mode="and",filter = "type",type="asteroid",invert=true},
+					{mode="and",filter = "type",type="unit",invert=true},
+					{mode="and",filter = "type",type="segmented-unit",invert=true},
+					{mode="and",filter = "type",type="spider-unit",invert=true},
+				
+				}
+				--error(serpent.block(filter))
+			elseif tonumber(event) == defines.events.on_entity_damaged then
+				-- Only pressure dome collision boxes need damage events. Without
+				-- this filter the handler is called for every damage event in the
+				-- game (captive biter spawners alone can fire hundreds per tick)
+				-- even though it ignores everything that is not a dome collider.
+				filter = {}
+				for _, dome_data in pairs(maraxsis_constants and maraxsis_constants.PRESSURE_DOMES or {}) do
+					filter[#filter + 1] = {filter = "name", name = dome_data.dome_collider}
+				end
+				if #filter == 0 then filter = nil end
+			end
+			
+			script.on_event(tonumber(event) or event, f,filter)
 		end
 		i = i + 1
 	end

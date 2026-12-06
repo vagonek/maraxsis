@@ -3,7 +3,7 @@ local constants = require "__FluidMustFlow__.prototypes.constants"
 data.raw.technology["ducts"].unit = nil
 data.raw.technology["ducts"].research_trigger = {
     type = "mine-entity",
-    entity = "maraxsis-chimney"
+    entities = {"maraxsis-chimney"}
 }
 data.raw.technology["ducts"].prerequisites = {"sp-spidertron-automation", "planet-discovery-maraxsis"}
 
@@ -29,6 +29,7 @@ data:extend {{
     results = {
         {type = "item", name = "maraxsis-trench-duct", amount = 1},
     },
+    auto_recycle = true,
     energy_required = 10,
 }}
 table.insert(data.raw.technology["ducts"].effects, {
@@ -38,8 +39,8 @@ table.insert(data.raw.technology["ducts"].effects, {
 
 for _, effect in pairs(data.raw.technology["ducts"].effects) do
     if effect.type == "unlock-recipe" then
-        local recipe = data.raw.recipe[effect.recipe]
-        recipe.category = mods.pystellarexpedition and "advanced-crafting" or "maraxsis-hydro-plant-or-assembling"
+        local recipe = data.raw.recipe[effect.recipe]        
+        recipe.categories = {"maraxsis-hydro-plant", "advanced-crafting"}
         for _, ingredient in pairs(recipe.ingredients) do
             if ingredient.name == "iron-plate" then
                 ingredient.name = "tungsten-plate"
@@ -101,11 +102,7 @@ data:extend {{
         },
     },
     placeable_position_visualization = table.deepcopy(data.raw["offshore-pump"]["offshore-pump"].placeable_position_visualization),
-    surface_conditions = {{
-        property = "pressure",
-        min = 200000,
-        max = 200000,
-    }},
+    surface_conditions = maraxsis.shallow_surface_conditions(),
     fluid_box = {
         volume = constants.volume * 2,
         pipe_covers = nil,
@@ -224,11 +221,7 @@ data:extend {{
     fast_replaceable_group = "ducts",
     collision_box = {{-0.99, -0.99}, {0.79, 0.79}},
     selection_box = {{-1, -1}, {1, 1}},
-    surface_conditions = {{
-        property = "pressure",
-        min = 400000,
-        max = 400000,
-    }},
+    surface_conditions = maraxsis.trench_surface_conditions(),
     fluid_box = {
         volume = constants.volume * 2,
         pipe_covers = nil,

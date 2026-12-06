@@ -1,14 +1,13 @@
 require "prototypes.vanilla-changes"
-require "prototypes.spidertron-patrols"
 require "prototypes.item-weight"
 require "prototypes.default-import-location"
 require "prototypes.item-sounds"
 require "prototypes.entity.regulator-fluidbox"
-if not mods.pystellarexpedition then require "prototypes.fluid-void" end
+require "prototypes.entity.ooozma-bait"
+require "prototypes.fluid-void"
+require "prototypes.technology.promethium-quality"
 
-if not mods.pystellarexpedition and not mods.space_age_galore then
-    require "prototypes.recipe.deepsea-research"
-end
+require "prototypes.recipe.deepsea-research"
 
 require "compat.aai-industry"
 require "compat.aai-signal-transmission"
@@ -20,23 +19,23 @@ require "compat.5-dim-automation"
 require "compat.rcu-restored"
 require "compat.aircraft-space-age"
 require "compat.corrundum"
-require "compat.no-quality"
+require "compat.muluna"
 require "compat.aai-programmable-structures"
 
 local function add_fuel_value(fluid, value)
     fluid = data.raw.fluid[fluid]
     if not fluid then return end
-    fluid.fuel_value = fluid.fuel_value or value
+    fluid.barrel_fuel_value = value
 end
 
-add_fuel_value("crude-oil", "1500kJ")
-add_fuel_value("petroleum-gas", "2000kJ")
-add_fuel_value("hydrogen", "2250kJ")
-add_fuel_value("heavy-oil", "2500kJ")
-add_fuel_value("light-oil", "3000kJ")
+add_fuel_value("crude-oil", "300kJ")
+add_fuel_value("petroleum-gas", "600kJ")
+add_fuel_value("hydrogen", "450kJ")
+add_fuel_value("heavy-oil", "500kJ")
+add_fuel_value("light-oil", "600kJ")
 
 for _, fluid in pairs(data.raw.fluid) do -- todo: check fluid fuel category
-    local fuel_value = fluid.fuel_value
+    local fuel_value = fluid.fuel_value or fluid.barrel_fuel_value
     if not fuel_value or type(fuel_value) ~= "string" then goto continue end
     local barrel = data.raw.item[fluid.name .. "-barrel"]
     if not barrel then goto continue end
@@ -44,8 +43,9 @@ for _, fluid in pairs(data.raw.fluid) do -- todo: check fluid fuel category
     local number_part, unit = fuel_value:match("^(%d+)(.*)")
     number_part = tonumber(number_part)
     if not number_part then goto continue end
-    barrel.fuel_value = tostring(number_part * 50) .. unit -- 50 fluid per barrel
-    barrel.fuel_category = barrel.fuel_category or "maraxsis-diesel"
+    barrel.fuel_value = tostring(number_part * 50 * 5) .. unit -- 50 fluid per barrel, 5x multiplier as fluid fuel values are rather low
+    barrel.fuel_categories = barrel.fuel_categories or {}
+    PlanetsLib.rro.soft_insert(barrel.fuel_categories, "maraxsis-diesel")
 
     barrel.fuel_acceleration_multiplier = data.raw.item["rocket-fuel"].fuel_acceleration_multiplier
     barrel.fuel_top_speed_multiplier = data.raw.item["rocket-fuel"].fuel_top_speed_multiplier
@@ -54,7 +54,6 @@ for _, fluid in pairs(data.raw.fluid) do -- todo: check fluid fuel category
     barrel.fuel_glow_color = data.raw.item["rocket-fuel"].fuel_acceleration_multiplier_quality_bonus
     barrel.fuel_glow_color = data.raw.item["rocket-fuel"].fuel_top_speed_multiplier_quality_bonus
 
-    maraxsis_constants.SUBMARINE_FUEL_SOURCES["maraxsis-diesel-submarine"][1] = barrel.fuel_category
     barrel.burnt_result = "barrel"
     ::continue::
 end
@@ -87,16 +86,24 @@ data:extend {{
     group = "intermediate-products",
 }}
 
-for recipe, category in pairs {
+for recipe_name, category in pairs {
     ["empty-maraxsis-atmosphere-barrel"] = "chemistry",
     ["maraxsis-atmosphere-barrel"] = "chemistry",
     ["empty-maraxsis-liquid-atmosphere-barrel"] = "cryogenics",
     ["maraxsis-liquid-atmosphere-barrel"] = "cryogenics",
 } do
-    local recipe = data.raw.recipe[recipe]
+    local recipe = data.raw.recipe[recipe_name]
     recipe.hidden_in_factoriopedia = false
-    recipe.category = category
+    recipe.categories = {category}
     recipe.subgroup = "maraxsis-atmosphere-barreling"
+
+    -- Barrelling must never be boosted by productivity. Some mods, such as
+    -- K2SO, add machines with innate productivity bonuses (e.g. the advanced
+    -- chemical plant). Machine productivity ignores `allow_productivity`, so
+    -- without an explicit limit these recipes would create free barrels and
+    -- fluid out of nowhere. https://github.com/FluidNatalie/maraxsis/issues/32
+    recipe.allow_productivity = false
+    recipe.maximum_productivity = 0
 end
 data.raw.recipe["empty-maraxsis-atmosphere-barrel"].results[1].temperature = 25
 
@@ -105,39 +112,6 @@ require "prototypes.item-subgroups"
 if mods["assembler-pipe-passthrough"] then
     appmod.blacklist["maraxsis-hydro-plant"] = true
     appmod.blacklist["maraxsis-hydro-plant-extra-module-slots"] = true
-end
-
-if not mods.pystellarexpedition then
-    data.raw.recipe["maraxsis-glass-panes-recycling"].results = {
-        {type = "item", name = maraxsis_constants.SAND_ITEM_NAME,      amount = 1, probability = 0.75},
-        {type = "item", name = "salt",      amount = 1, probability = 0.5},
-        {type = "item", name = "limestone", amount = 1, probability = 0.25},
-    }
-end
-
--- salt reactor localised description
-if not mods.pystellarexpedition then
-    local electricity_description = {""}
-
-    for _, quality in pairs(data.raw.quality) do
-        if quality.hidden then goto continue end
-        local quality_name = quality.localised_name or {"quality-name." .. quality.name}
-
-        local quality_level = quality.level
-        local fluid_amount = 50 * quality_level * quality_level + 50
-
-        table.insert(electricity_description, {"recipe-description.maraxsis-molten-salt-quality-description", quality.name, quality_name, tostring(fluid_amount)})
-        table.insert(electricity_description, "\n")
-        ::continue::
-    end
-    electricity_description[#electricity_description] = nil
-
-    electricity_description = maraxsis.shorten_localised_string(electricity_description)
-
-    data.raw.recipe["molten-salt"].localised_description = {
-        "recipe-description.molten-salt",
-        electricity_description
-    }
 end
 
 -- regulator factoriopedia description
@@ -175,24 +149,3 @@ add_quality_factoriopedia_info(data.raw["roboport"]["maraxsis-regulator"], {
         return tostring(consumption_per_second) .. "/s"
     end}
 })
-
--- steal gleba music
-local function copy_music(source_planet, target_planet)
-    assert(source_planet)
-    assert(target_planet)
-    for _, music in pairs(data.raw["ambient-sound"]) do
-        if music.planet == source_planet.name or (music.track_type == "hero-track" and music.name:find(source_planet.name)) then
-            local new_music = table.deepcopy(music)
-            new_music.name = music.name .. "-" .. target_planet.name
-            new_music.planet = target_planet.name
-            if new_music.track_type == "hero-track" then
-                new_music.track_type = "main-track"
-                new_music.weight = 10
-            end
-            data:extend {new_music}
-        end
-    end
-end
-
-copy_music(data.raw["planet"]["gleba"], data.raw["planet"]["maraxsis"])
-copy_music(data.raw["planet"]["vulcanus"], data.raw["planet"]["maraxsis-trench"])

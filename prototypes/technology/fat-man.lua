@@ -1,22 +1,23 @@
 local sounds = require("__base__.prototypes.entity.sounds")
 
-data:extend {{
+data:extend { {
     type = "recipe",
     name = "maraxsis-fat-man",
-    category = "maraxsis-hydro-plant",
+    categories = {"maraxsis-hydro-plant"},
     ingredients = {
-        {type = "item", name = "artillery-shell",                  amount = 1},
-        {type = "item", name = "maraxsis-super-sealant-substance", amount = 1},
-        {type = "item", name = "atomic-bomb",                      amount = 1},
+        { type = "item", name = "artillery-shell",                  amount = 1 },
+        { type = "item", name = "maraxsis-super-sealant-substance", amount = 1 },
+        { type = "item", name = "atomic-bomb",                      amount = 1 },
     },
     results = {
-        {type = "item", name = "maraxsis-fat-man", amount = 1}
+        { type = "item", name = "maraxsis-fat-man", amount = 1 }
     },
     energy_required = 10,
+    auto_recycle = true,
     enabled = false,
-}}
+} }
 
-data:extend {{
+data:extend { {
     type = "ammo",
     name = "maraxsis-fat-man",
     icon = "__maraxsis__/graphics/icons/fat-man.png",
@@ -43,15 +44,15 @@ data:extend {{
     subgroup = "ammo",
     order = "d[explosive-cannon-shell]-d[artillery]",
     stack_size = 1
-}}
+} }
 
-data:extend {{
+data:extend { {
     type = "artillery-projectile",
     name = "maraxsis-nuclear-artillery-projectile",
-    flags = {"not-on-map"},
+    flags = { "not-on-map" },
     reveal_map = true,
     hidden = true,
-    map_color = {r = 0.5, g = 1, b = 0.5},
+    map_color = { r = 0.5, g = 1, b = 0.5 },
     picture = {
         filename = "__base__/graphics/entity/artillery-projectile/shell.png",
         draw_as_glow = true,
@@ -67,7 +68,7 @@ data:extend {{
     },
     chart_picture = {
         filename = "__base__/graphics/entity/artillery-projectile/artillery-shoot-map-visualization.png",
-        flags = {"icon"},
+        flags = { "icon" },
         frame_count = 1,
         width = 64,
         height = 64,
@@ -79,13 +80,6 @@ data:extend {{
         action_delivery = {
             type = "instant",
             target_effects = {
-                {
-                    type = "set-tile",
-                    tile_name = "nuclear-ground",
-                    radius = 12,
-                    apply_projection = true,
-                    tile_collision_mask = {layers = {water_tile = true}}
-                },
                 {
                     type = "destroy-cliffs",
                     radius = 9,
@@ -126,12 +120,12 @@ data:extend {{
                 },
                 {
                     type = "damage",
-                    damage = {amount = 400, type = "explosion"}
+                    damage = { amount = 400, type = "explosion" }
                 },
                 {
                     type = "create-entity",
                     entity_name = "huge-scorchmark",
-                    offsets = {{0, -0.5}},
+                    offsets = { { 0, -0.5 } },
                     check_buildability = true
                 },
                 {
@@ -275,7 +269,7 @@ data:extend {{
                                 {
                                     type = "create-entity",
                                     entity_name = "nuclear-smouldering-smoke-source",
-                                    tile_collision_mask = {layers = {water_tile = true}}
+                                    tile_collision_mask = { layers = { water_tile = true } }
                                 }
                             }
                         }
@@ -312,4 +306,18 @@ data:extend {{
         }
     },
     height_from_ground = 280 / 64
-}}
+} }
+
+--- Copy the explosion effects over from the standard nuke.
+local function copy_nuke_effects_from_rocket(projectile)
+    local target_effects = projectile.action.action_delivery.target_effects
+    local index = maraxsis.index_after_destroy_cliffs(target_effects)
+    for _, effect in ipairs(data.raw.projectile["atomic-rocket"].action.action_delivery.target_effects) do
+        if effect.type == "create-entity" and effect.entity_name:starts_with("nuke-effects-") then
+            table.insert(target_effects, index, table.deepcopy(effect))
+            index = index + 1
+        end
+    end
+end
+
+copy_nuke_effects_from_rocket(data.raw["artillery-projectile"]["maraxsis-nuclear-artillery-projectile"])

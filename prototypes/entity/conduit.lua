@@ -15,14 +15,14 @@ data:extend {{
     ingredients = {
         {type = "item", name = "beacon",                           amount = 1},
         {type = "item", name = "maraxsis-glass-panes",             amount = 25},
-        {type = "item", name = "processing-unit",                  amount = 25},
+        {type = "item", name = "superconductor",                  amount = 25},
         {type = "item", name = "maraxsis-super-sealant-substance", amount = 15},
     },
     results = {
         {type = "item", name = "maraxsis-conduit", amount = 1},
     },
     allow_productivity = false,
-    category = "maraxsis-hydro-plant",
+    categories = {"maraxsis-hydro-plant"},
     auto_recycle = true,
     surface_conditions = maraxsis.surface_conditions(),
 }}
@@ -37,8 +37,12 @@ data:extend {{
             type = "unlock-recipe",
             recipe = "maraxsis-conduit",
         },
+        {
+            type = "unlock-recipe",
+            recipe = "maraxsis-holmium-recrystalization",
+        },
     },
-    prerequisites = {"effect-transmission", "maraxsis-project-seadragon", "electromagnetic-science-pack"},
+    prerequisites = {"effect-transmission", "maraxsis-project-seadragon", "electromagnetic-science-pack", "epic-quality"},
     unit = {
         count = 5000,
         ingredients = {
@@ -53,12 +57,14 @@ data:extend {{
 local total = 0
 local profile = {}
 for i = 1, 5000 do
-    total = total + (2 ^ (-i + 1))
-    profile[i] = total / i * 2 / 3
+    total = total + (0.5 * 2 ^ (-i + 2))
+    profile[i] = total / i
 end
 
 data:extend {maraxsis.merge(data.raw.beacon.beacon, {
     name = "maraxsis-conduit",
+    max_health = 300,
+    heating_energy = "1.0MW",
     minable = {mining_time = 0.3, result = "maraxsis-conduit"},
     maraxsis_buildability_rules = {water = true, dome = true, coral = true, trench = true, trench_entrance = false, trench_lava = false},
     graphics_set = {

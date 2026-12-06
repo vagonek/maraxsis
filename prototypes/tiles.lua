@@ -19,7 +19,7 @@ local function waterifiy(tile, collision_layers)
     tile.name = tile.name .. "-underwater"
     tile.layer = math.min(layer, 255)
     layer = layer + 1
-    tile.fluid = tile.fluid or (mods.pystellarexpedition and "water-saline" or "maraxsis-saline-water")
+    tile.fluid = tile.fluid or "maraxsis-saline-water"
     tile.map_color = maraxsis.color_combine(tile.map_color or data.raw.tile["water"].map_color, data.raw.tile["deepwater"].map_color, 0.25)
     tile.absorptions_per_second = table.deepcopy(data.raw.tile["water"].absorptions_per_second)
     tile.draw_in_water_layer = true
@@ -38,6 +38,7 @@ end
 waterifiy("lava-hot", {maraxsis_lava_collision_mask})
 data.raw.tile["lava-hot-underwater"].collision_mask.layers.rail = nil
 data.raw.tile["lava-hot-underwater"].map_color = maraxsis.color_combine(data.raw.tile["lava-hot"].map_color, data.raw.tile["deepwater"].map_color, 0.6)
+data.raw.tile["lava-hot-underwater"].allows_being_covered = true
 waterifiy("volcanic-cracks-hot", {maraxsis_underwater_collision_mask})
 waterifiy("volcanic-cracks-warm", {maraxsis_underwater_collision_mask})
 waterifiy("volcanic-folds", {maraxsis_underwater_collision_mask})
@@ -47,6 +48,27 @@ waterifiy("sand-2", {maraxsis_underwater_collision_mask})
 waterifiy("sand-1", {maraxsis_underwater_collision_mask})
 waterifiy("lowland-cream-red", {maraxsis_coral_collision_mask})
 waterifiy("lowland-red-vein-2", {maraxsis_coral_collision_mask})
+waterifiy("nuclear-ground", {maraxsis_underwater_collision_mask})
+
+--- Matriarch's path.
+local FERTILE_LIGHTMAP = "__maraxsis__/graphics/terrain/maraxsis-fertile-trench-floor-light.png"
+local fertile = table.deepcopy(data.raw.tile["volcanic-folds-underwater"])
+fertile.name = "maraxsis-fertile-trench-floor"
+fertile.localised_name = {"tile-name.maraxsis-fertile-trench-floor"}
+fertile.autoplace = nil
+fertile.variants = table.deepcopy(data.raw.tile["midland-turquoise-bark"].variants)
+fertile.variants.light = tile_variations_template(FERTILE_LIGHTMAP, nil, {empty_transitions = true}).main
+fertile.variants.transition.lightmap_layout = {spritesheet = FERTILE_LIGHTMAP}
+fertile.map_color = defines.color.darkcyan
+fertile.hidden_in_factoriopedia = true
+fertile.factoriopedia_alternative = "volcanic-folds-underwater"
+fertile.layer = math.min(layer, 255)
+layer = layer + 1
+data:extend {fertile}
+water_tile_type_names[#water_tile_type_names + 1] = fertile.name
+data.raw.tile["nuclear-ground-underwater"].localised_name = {"tile-name.nuclear-ground"}
+data.raw.tile["nuclear-ground-underwater"].hidden_in_factoriopedia = true
+data.raw.tile["nuclear-ground-underwater"].factoriopedia_alternative = "nuclear-ground"
 
 data.raw.tile["lowland-cream-red-underwater"].map_color = defines.color.orange
 data.raw.tile["lowland-cream-red-underwater"].searchable = true
@@ -65,7 +87,7 @@ data:extend {maraxsis.merge(data.raw.tile["out-of-map"], {
     default_destroyed_dropped_item_trigger = default_destroyed_dropped_item_trigger(),
     allows_being_covered = false,
     walking_speed_modifier = 0.2,
-    collision_mask = {layers = {object = true, item = true, doodad = true, decal = true, [maraxsis_trench_entrance_collision_mask] = true}},
+    collision_mask = {layers = {object = true, item = true, doodad = true, resource = true, [maraxsis_trench_entrance_collision_mask] = true}},
     autoplace = {
         probability_expression = "maraxsis_trench_entrance"
     },
@@ -132,3 +154,22 @@ local tile = maraxsis.merge(data.raw.tile["space-platform-foundation"], {
 })
 tile.variants.transition = table.deepcopy(data.raw.tile["concrete"].variants.transition)
 data:extend {tile}
+
+--- We replace foundation placed on maraxsis with this.
+data:extend {maraxsis.merge(data.raw.tile["foundation"], {
+    name = "maraxsis-trench-foundation",
+    localised_name = {"tile-name.foundation"},
+    is_foundation = true,
+    minable = {mining_time = 0.5, result = "foundation"},
+    placeable_by = {item = "foundation", count = 1},
+    -- This can only be in the trench since lava is only in the trench.
+    collision_mask = {layers = {ground_tile = true, [maraxsis_underwater_collision_mask] = true}},
+    hidden_in_factoriopedia = true,
+    factoriopedia_alternative = "foundation",
+    -- The game only saves 3 layers. This needs to stay uncoverable to prevent
+    -- this case where you'd have >3:
+    -- [lava, foundation, stone|concrete|etc, pressure dome]
+    allows_being_covered = false,
+})}
+
+table.insert(data.raw.item["foundation"].place_as_tile.tile_condition, "lava-hot-underwater")

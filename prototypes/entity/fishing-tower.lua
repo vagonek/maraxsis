@@ -1,34 +1,3 @@
-if not mods.pystellarexpedition then 
-    data:extend {{
-        type = "item",
-        name = "maraxsis-fish-food",
-        icon = "__maraxsis__/graphics/icons/fish-food.png",
-        icon_size = 64,
-        stack_size = 100,
-        plant_result = "maraxsis-fishing-plant",
-    }}
-
-    data:extend {{
-        type = "recipe",
-        name = "maraxsis-fish-food",
-        enabled = false,
-        energy_required = 3,
-        ingredients = {
-            {type = "item", name = "maraxsis-tropical-fish", amount = 1},
-            {type = "item", name = maraxsis_constants.SAND_ITEM_NAME,                   amount = 1},
-            {type = "item", name = "jelly",                  amount = 1},
-            {type = "item", name = "maraxsis-coral",         amount = 3},
-            {type = "item", name = "plastic-bar",            amount = 1},
-        },
-        results = {
-            {type = "item", name = "maraxsis-fish-food", amount = 3}
-        },
-        allow_productivity = true,
-        main_product = "maraxsis-fish-food",
-        category = "maraxsis-hydro-plant-or-biochamber"
-    }}
-end
-
 data:extend {{
     type = "item",
     name = "maraxsis-fishing-tower",
@@ -52,8 +21,9 @@ data:extend {{
         {type = "item", name = "maraxsis-fishing-tower", amount = 1}
     },
     allow_productivity = false,
+    auto_recycle = true,
     main_product = "maraxsis-fishing-tower",
-    category = "maraxsis-hydro-plant",
+    categories = {"maraxsis-hydro-plant"},
     surface_conditions = maraxsis.surface_conditions(),
 }}
 
@@ -85,21 +55,18 @@ fishing_tower.minable = {mining_time = 0.5, result = "maraxsis-fishing-tower"}
 fishing_tower.icon = "__maraxsis__/graphics/icons/fishing-tower.png"
 fishing_tower.icon_size = 64
 fishing_tower.max_health = 500
-fishing_tower.surface_conditions = {{
-    property = "pressure",
-    min = 200000,
-    max = 200000,
-}}
+fishing_tower.surface_conditions = nil
 fishing_tower.growth_grid_tile_size = 2
 fishing_tower.radius = 4
-fishing_tower.input_inventory_size = 2
-fishing_tower.output_inventory_size = 1
+fishing_tower.module_slots = 8
+fishing_tower.allowed_effects = {"speed", "productivity", "quality", "consumption"}
 scale_sprite_recursive(fishing_tower.graphics_set)
 scale_sprite_recursive(fishing_tower.crane.parts)
 fishing_tower.collision_box = {{-1.9, -1.9}, {1.9, 1.9}}
 fishing_tower.selection_box = {{-2, -2}, {2, 2}}
 fishing_tower.emissions_per_second = nil
-fishing_tower.accepted_seeds = {"maraxsis-fish-food"}
+fishing_tower.output_inventory_size = 1
+fishing_tower.accepted_seeds = {"maraxsis-fish-food", "maraxsis-ooozma-confinement-cell"}
 fishing_tower.energy_source.emissions_per_minute = nil
 fishing_tower.radius_visualisation_picture = {
     filename = "__maraxsis__/graphics/entity/fishing-tower/radius-visualization.png",
@@ -108,6 +75,30 @@ fishing_tower.radius_visualisation_picture = {
     priority = "extra-high-no-scale"
 }
 data:extend {fishing_tower}
+
+--- In the trench the tower farms ooozma bait. Why this copy?
+--- - 4x4 grid (for bigger ooozma specimens) instead of 2x2 grid (for tropical fish)
+--- - It only takes ooozma confinement cells.
+local trench_tower = table.deepcopy(fishing_tower)
+trench_tower.name = "maraxsis-fishing-tower-trench"
+trench_tower.localised_name = {"entity-name.maraxsis-fishing-tower"}
+trench_tower.localised_description = {"entity-description.maraxsis-fishing-tower"}
+trench_tower.growth_grid_tile_size = 4
+trench_tower.radius = 2
+trench_tower.accepted_seeds = {"maraxsis-ooozma-confinement-cell"}
+trench_tower.hidden_in_factoriopedia = true
+trench_tower.factoriopedia_alternative = "maraxsis-fishing-tower"
+trench_tower.placeable_by = {{item = "maraxsis-fishing-tower", count = 1}}
+data:extend {trench_tower}
+
+for surface_name in pairs(maraxsis_constants.MARAXSIS_TRENCH_SURFACES) do
+    PlanetsLib.assign_entity_replacement(
+        surface_name,
+        "maraxsis-fishing-tower",
+        trench_tower.name,
+        "maraxsis-runtime-entity-replacement"
+    )
+end
 
 data:extend {{
     name = "maraxsis-fishing-plant",
@@ -128,7 +119,6 @@ data:extend {{
             [maraxsis_dome_collision_mask] = true,
             [maraxsis_underwater_collision_mask] = true,
             [maraxsis_lava_collision_mask] = true,
-            [maraxsis_trench_entrance_collision_mask] = true
         }
     },
     collision_box = {{-0.8, -0.8}, {0.8, 0.8}},
@@ -148,6 +138,13 @@ data:extend {{
         width = 1,
     },
     hidden = true,
+    --- This makes the tower show green preview squares when hovering over
+    --- coral, indicating we'll plant fish food there.
+    autoplace = {
+        tile_restriction = {"lowland-cream-red-underwater", "lowland-red-vein-2-underwater"},
+        probability_expression = "0",
+        richness_expression = "0",
+    },
     -- ambient_sounds todo
     created_effect = {
         type = "direct",

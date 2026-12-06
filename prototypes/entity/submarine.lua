@@ -66,7 +66,7 @@ local recipes = {
         {type = "item", name = "tungsten-plate",                   amount = 50},
         {type = "item", name = "maraxsis-sonar",                   amount = 1},
         {type = "item", name = "maraxsis-glass-panes",             amount = 100},
-        {type = "item", name = "maraxsis-salt-reactor",            amount = 1},
+        {type = "item", name = "nuclear-reactor",                  amount = 1},
         {type = "item", name = "pump",                             amount = 8},
         {type = "item", name = "processing-unit",                  amount = 50},
         {type = "item", name = "maraxsis-super-sealant-substance", amount = 100},
@@ -100,8 +100,9 @@ for i = 1, 2 do
         ingredients = recipes[name],
         results = {{type = "item", name = name, amount = 1}},
         enabled = false,
+        auto_recycle = true,
         energy_required = 10,
-        category = i == 1 and "maraxsis-hydro-plant-or-assembling" or "maraxsis-hydro-plant",
+        categories = i == 1 and {"maraxsis-hydro-plant", "crafting"} or {"maraxsis-hydro-plant"},
     }
 
     local lamp_layer = {
@@ -174,7 +175,7 @@ for i = 1, 2 do
     entity.tank_driving = true
     entity.collision_mask = collision_mask
     entity.working_sound = {
-        apparent_volume = 0.5,
+        apparent_volume = 0.3,
         max_sounds_per_type = 3,
         audible_distance_modifier = 1,
         fade_in_ticks = 60,
@@ -217,7 +218,7 @@ for i = 1, 2 do
             {
                 name = "maraxsis-submarine-bubbles",
                 deviation = {0.35, 0.35},
-                frequency = 150,
+                frequency = 1500,
                 position = {0, 0},
                 slow_down_factor = 1,
                 starting_frame = 3,
@@ -358,7 +359,7 @@ data:extend {{
 
 data:extend {{
     type = "custom-input",
-    key_sequence = "CONTROL + ENTER",
+    key_sequence = "CONTROL + RETURN",
     name = "maraxsis-trench-submerge",
     consuming = "game-only",
     alternative_key_sequence = "",
@@ -371,14 +372,19 @@ local vehicle_leg = table.deepcopy(data.raw["spider-leg"]["spidertron-leg-1"])
 vehicle_leg.name = "maraxsis-submarine-leg"
 vehicle_leg.maraxsis_buildability_rules = {water = true, dome = true, coral = true, trench = true, trench_entrance = true, trench_lava = true}
 vehicle_leg.graphics_set = {}
-vehicle_leg.collision_mask = collision_mask
+--- The matriarch is on this layer, and they need to be on the same layer to be
+--- attackable by her. Without this, you're invisible to her.
+vehicle_leg.collision_mask = {layers = {rail = true}}
 vehicle_leg.target_position_randomisation_distance = 0
 vehicle_leg.working_sound = nil
 vehicle_leg.minimal_step_size = 0
 vehicle_leg.part_length = 2
+vehicle_leg.knee_height = 0
+vehicle_leg.angle_height = 0
+vehicle_leg.stretch_force_scalar = 3
 vehicle_leg.movement_based_position_selection_distance = 1.5 -- I have no idea what this does.
-vehicle_leg.initial_movement_speed = 1
-vehicle_leg.movement_acceleration = 0
+vehicle_leg.initial_movement_speed = 0
+vehicle_leg.movement_acceleration = 1
 vehicle_leg.walking_sound_volume_modifier = 0
 vehicle_leg.part_length = 0.1
 vehicle_leg.selectable_in_game = false
@@ -424,3 +430,12 @@ data:extend {{
     filename = "__maraxsis__/sounds/submerge.ogg",
     speed = 0.5
 }}
+
+-- https://github.com/notnotmelon/maraxsis/issues/341
+local toolbelt_equipment = table.deepcopy(data.raw["inventory-bonus-equipment"]["toolbelt-equipment"])
+toolbelt_equipment.name = "maraxsis-toolbelt-equipment"
+toolbelt_equipment.shape = {width = 0, height = 0, type = "full"}
+toolbelt_equipment.hidden = true
+toolbelt_equipment.take_result = "toolbelt-equipment"
+toolbelt_equipment.inventory_size_bonus = 1
+data:extend{toolbelt_equipment}

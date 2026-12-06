@@ -26,7 +26,15 @@ for _, color in pairs(map_colors) do
     color.b = color.b / sum * color_budget
     color.a = 255
 end
-
+for _,fish in pairs(data.raw.fish) do
+    fish.resistances = fish.resistances or {}
+    table.insert(fish.resistances, 
+        {
+                type = "drowning",
+                percent = 100,
+        }
+    )
+end
 for i, v in pairs(fish) do
     local name = "maraxsis-tropical-fish-" .. i
 
@@ -91,6 +99,12 @@ for i, v in pairs(fish) do
             },
             animation = v,
         },
+        resistances = {
+            {
+                type = "drowning",
+                percent = 100,
+            },
+        },
         water_reflection = data.raw.fish["fish"].water_reflection,
         absorbtions_to_join_attack = {},
         distraction_cooldown = 300,
@@ -112,49 +126,6 @@ for i, v in pairs(fish) do
         }
     }}
 end
-
-data:extend {{
-    type = "technology",
-    name = "maraxsis-piscary",
-    icon = "__maraxsis__/graphics/technology/piscary.png",
-    icon_size = 256,
-    effects = {},
-    prerequisites = {"maraxsis-glassworking"},
-    research_trigger = {
-        type = "craft-item",
-        item = "maraxsis-pressure-dome"
-    },
-    order = "ed[piscary]",
-}}
-
-local function add_to_tech(recipe)
-    table.insert(data.raw.technology["maraxsis-piscary"].effects, {type = "unlock-recipe", recipe = recipe})
-end
-
-add_to_tech("maraxsis-fishing-tower")
-if not mods.pystellarexpedition then add_to_tech("maraxsis-fish-food") end
-
-data:extend {{
-    type = "recipe",
-    name = "maraxsis-carbon",
-    enabled = false,
-    energy_required = 4,
-    ingredients = {
-        {type = "item", name = "maraxsis-tropical-fish", amount = 1},
-    },
-    results = {
-        {type = "item", name = "carbon", amount = 8},
-    },
-    category = "maraxsis-smelting-or-biochamber",
-    allow_productivity = true,
-    main_product = "carbon",
-    icon = "__maraxsis__/graphics/icons/burnt-fish.png",
-    icon_size = 64,
-    show_amount_in_title = false,
-    auto_recycle = false,
-    surface_conditions = maraxsis.surface_conditions(),
-}}
-add_to_tech("maraxsis-carbon")
 
 local tropical_fish_variants = {}
 for i, v in pairs(fish) do
@@ -179,99 +150,3 @@ data:extend {{
 }}
 local dmg = data.raw.capsule["maraxsis-tropical-fish"].capsule_action.attack_parameters.ammo_type.action.action_delivery.target_effects[1].damage
 dmg.amount = dmg.amount * 1.5
-
-data:extend {{
-    type = "recipe",
-    name = "maraxsis-nutrients-from-tropical-fish",
-    icon = "__maraxsis__/graphics/icons/nutrients-from-tropical-fish.png",
-    icon_size = 64,
-    enabled = false,
-    energy_required = 2,
-    ingredients = {
-        {type = "item", name = "maraxsis-tropical-fish", amount = 1},
-    },
-    results = {
-        {type = "item", name = "nutrients", amount = 6},
-    },
-    auto_recycle = false,
-    allow_decomposition = false,
-    allow_productivity = true,
-    category = "organic",
-    subgroup = "nauvis-agriculture",
-    order = "g[maraxsis]"
-}}
-
-add_to_tech("maraxsis-nutrients-from-tropical-fish")
-
--- MICROPLASTICS --
-
-local microplastics_variants = {}
-for i = 1, 3 do
-    microplastics_variants[i] = {
-        filename = "__maraxsis__/graphics/icons/microplastics-" .. i .. ".png",
-        width = 64,
-        height = 64,
-        scale = 1 / 2,
-        flags = {"icon"},
-    }
-end
-
-data:extend {{
-    type = "item",
-    name = "maraxsis-microplastics",
-    icon = "__maraxsis__/graphics/icons/microplastics-1.png",
-    icon_size = 64,
-    pictures = microplastics_variants,
-    stack_size = data.raw.item["plastic-bar"].stack_size / 2,
-}}
-
-data:extend {{
-    type = "recipe",
-    name = "maraxsis-microplastics",
-    icon = "__maraxsis__/graphics/icons/fish-rendering.png",
-    icon_size = 64,
-    enabled = false,
-    energy_required = 2,
-    ingredients = {
-        {type = "item", name = "maraxsis-tropical-fish",   amount = 1},
-        {type = "item", name = "piercing-rounds-magazine", amount = 1},
-    },
-    results = {
-        {type = "item", name = "maraxsis-microplastics", amount = 10},
-        {type = "item", name = "jelly",                  amount = 10},
-    },
-    category = "organic-or-assembling",
-    localised_name = {"recipe-name.maraxsis-microplastics"},
-    main_product = "maraxsis-microplastics",
-    allow_productivity = true,
-    auto_recycle = false,
-    always_show_made_in = true,
-    surface_conditions = maraxsis.surface_conditions(),
-}}
-add_to_tech("maraxsis-microplastics")
-
-data:extend {{
-    type = "recipe-category",
-    name = "maraxsis-smelting-or-biochamber",
-}}
-
-data:extend {{
-    type = "recipe",
-    name = "maraxsis-smelt-microplastics",
-    icon = "__maraxsis__/graphics/icons/microplastics-to-plastic.png",
-    icon_size = 64,
-    enabled = false,
-    energy_required = data.raw.recipe["iron-plate"].energy_required,
-    ingredients = {
-        {type = "item", name = "maraxsis-microplastics", amount = 2},
-    },
-    results = {
-        {type = "item", name = "plastic-bar", amount = 1},
-    },
-    category = "smelting",
-    allow_productivity = true,
-    main_product = "plastic-bar",
-    emissions_multiplier = 3,
-    auto_recycle = false,
-}}
-add_to_tech("maraxsis-smelt-microplastics")

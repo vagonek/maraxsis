@@ -1,6 +1,7 @@
 maraxsis.on_event(maraxsis.events.on_init(), function()
     game.planets["maraxsis"].reset_map_gen_settings()
     game.planets["maraxsis-trench"].reset_map_gen_settings()
+    maraxsis.sync_trench_map_seed()
 end)
 
 maraxsis.on_event(maraxsis.events.on_init(), function()
@@ -21,7 +22,7 @@ maraxsis.on_event(defines.events.on_chunk_generated, function(event)
 		position = {x, y},
 		create_build_effect_smoke = false
 	}
-	fancy_water.active = false
+	fancy_water.disabled_by_script = true
 	fancy_water.destructible = false
 	fancy_water.minable_flag = false
 end)
@@ -38,7 +39,7 @@ local function cliff_created(event)
 	local tile_at = surface.get_tile(position)
 	if tile_at.name == "out-of-map" then return end
 
-	local new_cliff = surface.create_entity {
+	surface.create_entity {
 		name = "cliff-maraxsis",
 		position = position,
 		cliff_orientation = cliff_orientation,
@@ -61,7 +62,7 @@ local function coral_created(event)
 			force = force_index,
 			create_build_effect_smoke = false
 		}
-		new_coral.active = false
+		new_coral.disabled_by_script = true
 		new_coral.destructible = false
 		new_coral.minable_flag = false
 		coral_animation[i] = new_coral

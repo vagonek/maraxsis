@@ -1,9 +1,14 @@
 local TRENCH_MOVEMENT_FACTOR = maraxsis_constants.TRENCH_MOVEMENT_FACTOR
 local SUBMARINES = maraxsis_constants.SUBMARINES
 
+local function trench_generation_sanity_check()
+    maraxsis.sync_trench_map_seed()
+end
+
 maraxsis.on_event(maraxsis.events.on_init(), function()
     storage.submarines = storage.submarines or {}
     storage.previous_spidertron_remote_selection = storage.previous_spidertron_remote_selection or {}
+    trench_generation_sanity_check()
 end)
 
 maraxsis.on_event(maraxsis.events.on_built(), function(event)
@@ -28,6 +33,7 @@ local function exit_submarine(event)
     player.vehicle.set_driver(nil)
     player.driving = false
     if not safe_position then return end
+    trench_generation_sanity_check()
     player.teleport(safe_position)
 end
 maraxsis.register_delayed_function("exit_submarine", exit_submarine)
@@ -111,6 +117,7 @@ local function determine_submerge_direction(submarine)
             return nil
         end
         local target_position = {x = position.x * TRENCH_MOVEMENT_FACTOR, y = position.y * TRENCH_MOVEMENT_FACTOR}
+        trench_generation_sanity_check()
         target_surface.request_to_generate_chunks(target_position, 1)
         target_surface.force_generate_chunk_requests()
         target_position = target_surface.find_non_colliding_position(submarine.name, target_position, 40, 0.5, false) or target_position
@@ -118,6 +125,7 @@ local function determine_submerge_direction(submarine)
         return target_surface, target_position
     elseif surface_name == maraxsis_constants.TRENCH_SURFACE_NAME then
         local target_position = {x = position.x / TRENCH_MOVEMENT_FACTOR, y = position.y / TRENCH_MOVEMENT_FACTOR}
+        trench_generation_sanity_check()
         target_surface.request_to_generate_chunks(target_position, 1)
         target_surface.force_generate_chunk_requests()
         local tile_at_surface = target_surface.get_tile(target_position)
@@ -151,6 +159,88 @@ local function play_submerge_sound(target, position)
 end
 maraxsis.register_delayed_function("play_submerge_sound", play_submerge_sound)
 
+-- https://github.com/notnotmelon/maraxsis/issues/341
+maraxsis.register_delayed_function("post_sub_teleport_inventory_restoration", function(submarine, toolbelt, lua_inventory, inventory_indicies)
+    if not submarine.valid then
+        if lua_inventory.valid then
+            lua_inventory.destroy()
+        end
+        return
+    end
+
+    local function remove_hidden_toolbelt_equipment()
+        local grid = submarine.grid
+        if not grid then return end
+        if not toolbelt.valid then return end
+        assert(grid.take{equipment = toolbelt})
+    end
+
+    local function transfer_inventory_back_to_submarine()
+        if not lua_inventory.valid then return end
+        local inventory = submarine.get_inventory(defines.inventory.spider_trunk)
+        for _, i in pairs(inventory_indicies) do
+            lua_inventory[i].swap_stack(inventory[i])
+        end
+        lua_inventory.destroy()
+    end
+
+    remove_hidden_toolbelt_equipment()
+    transfer_inventory_back_to_submarine()
+end)
+
+local function teleport_submarine(submarine, target_position, target_surface,has_player)
+    local grid = submarine.grid
+    if has_player then
+        for i = 1,64 do
+        local theta = i*(2/64)*math.pi
+        local x = target_position.x + 2*math.cos(theta)
+        local y = target_position.y + 2*math.sin(theta)
+        target_surface.create_trivial_smoke{
+            name = "maraxsis-bubbles",
+            position = {x=x,y=y}
+        }
+        end
+        for i = 1,96 do
+            local theta = i*(2/96)*math.pi
+            local x = target_position.x + 2.5*math.cos(theta)
+            local y = target_position.y + 2.5*math.sin(theta)
+            target_surface.create_trivial_smoke{
+                name = "maraxsis-bubbles",
+                position = {x=x,y=y}
+            }
+        end
+        for i = 1,129 do
+            local theta = i*(2/128)*math.pi
+            local x = target_position.x + 3*math.cos(theta)
+            local y = target_position.y + 3*math.sin(theta)
+            target_surface.create_trivial_smoke{
+                name = "maraxsis-bubbles",
+                position = {x=x,y=y}
+            }
+        end
+    end
+    
+    if not grid or grid.inventory_bonus == 0 then
+        submarine.teleport(target_position, target_surface, true, false)
+        return
+    end
+    local inventory = submarine.get_inventory(defines.inventory.spider_trunk)
+    local lua_inventory = game.create_inventory(#inventory)
+    local inventory_indicies = {}
+    for i = 1, #inventory do
+        local stack = inventory[i]
+        if stack and stack.valid_for_read then
+            lua_inventory[i].swap_stack(stack)
+            inventory_indicies[#inventory_indicies+1] = i
+        end
+    end
+    inventory.clear()
+    submarine.teleport(target_position, target_surface, true, false)
+    local toolbelt = grid.put{position = {0, 0}, name = "maraxsis-toolbelt-equipment"}
+    assert(toolbelt)
+    maraxsis.execute_later("post_sub_teleport_inventory_restoration", 1, submarine, toolbelt, lua_inventory, inventory_indicies)
+end
+
 ---transfers a submarine between surfaces
 ---@param submarine LuaEntity
 ---@return boolean true if the submarine was successfully transferred
@@ -160,13 +250,15 @@ local function descend_or_ascend(submarine)
     if not target_position then return false end
 
     local passenger, driver = submarine.get_passenger(), submarine.get_driver()
-
+    local has_player = false
     if passenger and not passenger.is_player() then
         passenger = passenger.player
+        has_player = true
     end
 
     if driver and not driver.is_player() then
         driver = driver.player
+        has_player = true
     end
 
     local old_surface = submarine.surface
@@ -184,7 +276,8 @@ local function descend_or_ascend(submarine)
         end
     end
 
-    submarine.teleport(target_position, target_surface, true)
+    trench_generation_sanity_check()
+    teleport_submarine(submarine, target_position, target_surface,has_player)
 
     for _, player in pairs(players_to_open_gui) do
         if player.surface ~= target_surface then
@@ -202,11 +295,13 @@ local function descend_or_ascend(submarine)
     end
 
     if passenger and passenger.physical_vehicle == submarine then
+        trench_generation_sanity_check()
         passenger.teleport(target_position, target_surface, true)
         maraxsis.execute_later("enter_submarine", 1, passenger, submarine)
     end
 
     if driver and driver.physical_vehicle == submarine then
+        trench_generation_sanity_check()
         driver.teleport(target_position, target_surface, true)
         maraxsis.execute_later("enter_submarine", 1, driver, submarine)
     end
@@ -233,6 +328,7 @@ local function descend_or_ascend_character(character)
     maraxsis.execute_later("play_submerge_sound", 1, old_surface, old_position)
     maraxsis.execute_later("play_submerge_sound", 1, target_surface, target_position)
 
+    trench_generation_sanity_check()
     character.teleport(target_position, target_surface, true)
 
     script.raise_event("maraxsis-on-submerged", {
@@ -252,12 +348,35 @@ local function clean_array_of_invalid_luaobjects(array)
     return new_table
 end
 
+maraxsis.on_event(maraxsis.events.on_init(), function()
+    storage.players_on_maraxsis = {}
+    for i,player in pairs(game.players) do
+        if player.surface.name == "maraxsis" then
+            storage.players_on_maraxsis[i] = {player=player}
+        end
+    end
+    storage.players_on_maraxsis_trench = {}
+    for i,player in pairs(game.players) do
+        if player.surface.name == "maraxsis-trench" then
+            storage.players_on_maraxsis_trench[i] = {player=player}
+        end
+    end
+end)
+
 maraxsis.on_event(defines.events.on_player_changed_surface, function(event)
+    local player = game.get_player(event.player_index)
+    local cursor_stack = player.cursor_stack
+    storage.players_on_maraxsis[event.player_index] = nil
+    storage.players_on_maraxsis_trench[event.player_index] = nil
+    if player.surface.name == "maraxsis" then
+        storage.players_on_maraxsis[event.player_index] = {player = player}
+    elseif player.surface.name == "maraxsis-trench" then
+        storage.players_on_maraxsis_trench[event.player_index] = {player = player}
+    end
+
     local spidertrons = storage.previous_spidertron_remote_selection[event.player_index]
     if not spidertrons then return end
     spidertrons = clean_array_of_invalid_luaobjects(spidertrons)
-    local player = game.get_player(event.player_index)
-    local cursor_stack = player.cursor_stack
     if not cursor_stack or not cursor_stack.valid_for_read then return end
     if cursor_stack.type ~= "spidertron-remote" then return end
     player.spidertron_remote_selection = player.spidertron_remote_selection or spidertrons
@@ -380,5 +499,6 @@ maraxsis.on_event(defines.events.on_player_respawned, function(event)
 
     local position = player.position
     local position = {x = position.x + 7, y = position.y - 4}
-    submarine_to_teleport.teleport(position, player.surface_index, true, false)
+    trench_generation_sanity_check()
+    teleport_submarine(submarine_to_teleport, position, player.surface_index)
 end)
